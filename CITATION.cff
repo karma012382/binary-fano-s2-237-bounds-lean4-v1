@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite it as below."
+title: "At most fifteen α-points in a binary q-Fano plane: a Lean 4 reduction to two finite searches"
+version: "1.0.0"
+date-released: 2026-12-27
+license: MIT
+type: software
+authors:
+  - family-names: Kim
+    given-names: Kangsu
+    affiliation: "KΛRMA Research"
+    orcid: "https://orcid.org/0009-0003-3133-8151"
+    email: KARMA082@proton.me
+keywords:
+  - q-analog of the Fano plane
+  - subspace design
+  - hyperplane section
+  - Lean 4
+  - formal verification
+abstract: >-
+  The existence of a binary q-analog of the Fano plane is open. We prove in Lean 4 (v4.37.1, without Mathlib and without axioms) that two statements about its hyperplane sections, SB1 and SB2, imply that such a plane has at most 15 α-points and at least 112 non-α-points; the published upper bounds are 42 (Kurz), 22 (Braun) and 21 (Badalov). SB1 is Badalov's theorem that a section has at most 15 focal points. SB2 says that a spanning set of at least 10 focal points has at most 11 elements and that some nonzero functional is 1 on at most two of them; we establish it by an exhaustive computer search, which is included in the package. Under SB1 alone at least 2032 of the 2667 five-subspaces are not β-flats. Without any hypothesis Lean proves parts of Kurz's Lemma 3.2, that four explicit sections have exactly 11, 15, 15 and 11 focal points, and that the blocks of a design inside a hyperplane form a section. The proofs of SB1 and SB2 are not formalized; every theorem that uses them names them.

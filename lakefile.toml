@@ -1,0 +1,11 @@
+name = "binary-fano-s2-237-bounds-lean4"
+version = "1.0.0"
+defaultTargets = ["FanoSections"]
+srcDir = "src"
+moreLeanArgs = ["-j1"]
+leanOptions = {autoImplicit = false, warningAsError = true}
+
+[[lean_lib]]
+name = "FanoSections"
+roots = ["FanoSections"]
+globs = ["FanoSections", "FanoSections.+"]

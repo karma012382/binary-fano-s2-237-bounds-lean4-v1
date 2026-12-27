@@ -1,0 +1,37 @@
+sb2_search.c, compiled with: gcc -O2 -std=c99 -Wall -Wextra -o sb2_search sb2_search.c
+compiler: gcc 16.2.0 (MinGW-w64, Windows 11)
+source SHA-256: d7c0a8004196c7b263d161da9fb2eacaada94d8a27a532c1a5e540331b381ce4
+the two runs below ran at the same time and took 47 s of wall time together
+
+$ ./sb2_search 6
+form: rank 6, radical points 0
+graph: 3528 vertices, 1874880 edges
+group: order 1451520
+vertex orbits under G: 3 (sizes 1260 1890 378)
+orbit 0: stabilizer order 1152, 39 stabilizer orbits, 7 second vertices
+orbit 1: stabilizer order 768, 42 stabilizer orbits, 5 second vertices
+orbit 2: stabilizer order 3840, 22 stabilizer orbits, 1 second vertices
+size  cliques  spanning  no-functional  with-completion  completions
+  10  1008959    717760           4150                0            0
+  11   190628    135092           5584                0            0
+  12    15121     10212              0                0            0
+completions: 0, distinct sections (as sets of planes): 0, aborted branches: 0
+SB2 HOLDS for rank 6
+(exit code 0)
+
+$ ./sb2_search 4
+form: rank 4, radical points 3
+graph: 3360 vertices, 1751040 edges
+group: order 1105920
+vertex orbits under G: 2 (sizes 480 2880)
+orbit 0: stabilizer order 2304, 21 stabilizer orbits, 2 second vertices
+orbit 1: stabilizer order 384, 46 stabilizer orbits, 5 second vertices
+size  cliques  spanning  no-functional  with-completion  completions
+  10      931       931              0              320          336
+  11       72        72              0               36           36
+  12        0         0              0                0            0
+completions: 372, distinct sections (as sets of planes): 48, aborted branches: 0
+focal points of completed sections: 11 focal points: 372
+functional weights on the focal points (weight:count): 2:4 4:14 6:36 8:9  [372 completions]
+SB2 HOLDS for rank 4
+(exit code 0)

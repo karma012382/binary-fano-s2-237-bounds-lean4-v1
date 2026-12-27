@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{url}
+\emergencystretch=3em
+\sloppy
+\renewcommand{\_}{\textunderscore\allowbreak}
+\newtheorem{definition}{Definition}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\F}{\mathbb{F}}
+
+\title{At most fifteen $\alpha$-points in a binary q-Fano plane:\\ a Lean 4 reduction to two finite searches}
+\author{Kangsu Kim\\ K\(\Lambda\)RMA Research\\ ORCID 0009-0003-3133-8151\\ \texttt{KARMA082@proton.me}}
+\date{2026-12-27}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The existence of a binary q-analog of the Fano plane is open. We prove in Lean 4 (v4.37.1, without Mathlib and without axioms) that two statements about its hyperplane sections, SB1 and SB2, imply that such a plane has at most 15 $\alpha$-points and at least 112 non-$\alpha$-points; the published upper bounds are 42 (Kurz), 22 (Braun) and 21 (Badalov). SB1 is Badalov's theorem that a section has at most 15 focal points. SB2 says that a spanning set of at least 10 focal points has at most 11 elements and that some nonzero functional is 1 on at most two of them; we establish it by an exhaustive computer search, which is included in the package. Under SB1 alone at least 2032 of the 2667 five-subspaces are not $\beta$-flats. Without any hypothesis Lean proves parts of Kurz's Lemma 3.2, that four explicit sections have exactly 11, 15, 15 and 11 focal points, and that the blocks of a design inside a hyperplane form a section. The proofs of SB1 and SB2 are not formalized; every theorem that uses them names them.
+\end{abstract}
+
+\section{Introduction}
+
+Let $V=\F_q^7$. A $q$-analog of the Fano plane is a set $D$ of 3-subspaces (blocks) of $V$ such that
+every 2-subspace lies in exactly one block. Kiermaier~\cite{Ki} calls the existence question ``arguably, the most
+important open problem in the theory of $q$-analogs of designs'' and notes that ``it is undecided for
+every single prime power value $q\ge 2$''; Kurz~\cite{Ku} writes that ``its existence is open for every
+prime power $q$''.
+The question goes back to Thomas~\cite{Th}; the first nontrivial $q$-Steiner system $S_2(2,3,13)$ was
+constructed by Braun, Etzion, \"Osterg{\aa}rd, Vardy and Wassermann~\cite{BEOVW}, and a binary
+$q$-Fano plane would have an automorphism group of order at most 2~\cite{BKN,KKW}. A point $P$ is an $\alpha$-point if the derived design at $P$ is a geometric
+(equivalently Desarguesian) line spread. Heden and Sissokho~\cite{HS} showed for $q=2$ that the
+non-$\alpha$-points meet every hyperplane, and Kiermaier~\cite{Ki} for $q$ prime or even that every
+hyperplane contains a non-$\alpha$-point. For $q=2$ Kurz~\cite{Ku} proved that every hyperplane section has at
+least 41 points that are not focal points of $\beta$-flats, and hence that the plane has at most 42 $\alpha$-points, and asked
+for the maximum number of $\beta$-flats (Problem~8.2). Braun~\cite{Br} proved at most 22
+$\alpha$-points, and Badalov~\cite{Ba} at most 21. Badalov \cite{Ba} proved, with an exhaustive computer search, that an abstract section has at most 15 focal points; Kurz's Appendix B section attains 15. The same maximum was stated on 18 November 2026 in an open pull request to the GitHub repository elder-plinius/V3R1T4S \cite{V3}, with SAT refutations whose proof files are not attached, and on 1 December 2026 in a Zenodo record of Z. He \cite{He}. That record was removed from Zenodo on 18 December 2026, so its proof could not be read. For the total number of these points, versions 1 to 3 of Kurz's survey arXiv:2112.11766 stated the range 19 to 44, and version 4 (21 December 2026) states 15 to 22.
+
+This work formalizes the objects and the steps from sections to designs, and proves the bound 15 for
+$\alpha$-points under the bound 15 for sections and a sharper bound for spanning focal sets. The two
+hypotheses are Lean propositions \lean{SB1} and \lean{SB2}; each theorem that uses one takes it as an
+argument and names it.
+
+\section{Definitions}
+
+Points of $\F_2^7$ are the numbers $1,\dots,127$ (bit vectors), points of $\F_2^6$ the numbers
+$1,\dots,63$; a functional $f$ is a number and \lean{dt f x} its value at $x$. A plane
+(\lean{IsPlane N B}) is a list of seven distinct nonzero points closed under sums of distinct points.
+
+\begin{definition}[abstract section; Kurz, Definition 3.1]
+\lean{IsSection K}: $K$ is a list of planes of $\F_2^6$, every nonzero point lies on exactly five
+blocks, and two blocks at different positions of the list share at most one point (so no block is repeated).
+\end{definition}
+
+\begin{definition}[$\beta$-flat, focal point; Kurz, Definitions 2.1 and 3.1]
+\lean{Focal K f P}: $1\le f,P<64$ and every block of $K$ inside $\ker f$ passes through $P$.
+\lean{IsFocus K P} and \lean{IsBeta K f} are the projections.
+\end{definition}
+
+\begin{definition}[design]
+\lean{IsDesign D}: $D$ is a list of planes of $\F_2^7$, and two distinct points lie on exactly one
+entry of $D$ (so no block is repeated). \lean{restrict D h} lists the blocks inside $\ker h$ in coordinates of $\F_2^6$.
+\end{definition}
+
+\begin{definition}[$\alpha$-point]
+\lean{IsAlpha D P}: for a point $1\le P<128$, every five-dimensional subspace containing two distinct blocks through $P$ contains
+at least five blocks through $P$.
+\end{definition}
+
+This says that the derived spread at $P$ is geometric, which is Kurz's definition of an
+$\alpha$-point~\cite[Section~2.1]{Ku}; geometric spreads are exactly the Desarguesian ones.
+
+\begin{definition}[$\beta$ five-subspace]
+\lean{Beta5 D x y}: some point $P$ of $\ker x\cap\ker y$ lies on every block inside
+$\ker x\cap\ker y$. A canonical pair is $1\le x<y<x\oplus y$; there is one for each five-dimensional
+subspace of $\F_2^7$.
+\end{definition}
+
+\paragraph{Hypotheses.} \lean{SB1}: in every abstract section a list of distinct focal points has length
+at most 15. \lean{SB2}: in every abstract section a list of at least 10 distinct focal points that spans
+$\F_2^6$ has length at most 11, and some nonzero functional takes the value 1 on at most two of its
+entries.
+
+\section{Results}
+
+Theorems that use only the definitions:
+\begin{itemize}
+\item \lean{example\_sections}, \lean{example\_betas}: four lists \lean{section6D}, \lean{section5D},
+  \lean{section4D}, \lean{section6Db} are abstract sections with exactly 11, 15, 15, 11 focal points
+  and 11, 15, 15, 11 $\beta$-flats;
+\item \lean{example\_annihilators}: the functionals vanishing on all focal points are $\{0\}$,
+  $\{0,32\}$, $\{0,22,32,54\}$ and $\{0\}$, so the focal points span subspaces of dimensions 6, 5, 4,
+  6; the first and last carry the alternating form with rows $[4,8,1,2,0,0]$ and radical
+  $\{0,16,32,48\}$;
+\item \lean{section6D\_weights}, \lean{section6Db\_weights}: on these two spanning sets of 11 focal
+  points the 63 nonzero functionals take the value 1 on 2, 4, 6, 8 points for 4, 14, 36, 9
+  functionals;
+\item \lean{sec\_len}, \lean{sec\_ker5}, \lean{focal\_iff}, \lean{focal\_cover},
+  \lean{focal\_unique\_f}, \lean{focal\_unique\_P}: every section has 45 blocks, every five-subspace
+  contains exactly 5 blocks, $\ker f$ is a $\beta$-flat with focal point $P$ iff every block through
+  $P$ lies in $\ker f$, these blocks cover $\ker f$, and focal points and $\beta$-flats determine each
+  other (parts of~\cite[Lemma~3.2]{Ku});
+\item \lean{design\_restriction\_isSection}: for every hyperplane $h$, \lean{restrict D h} is an
+  abstract section;
+\item \lean{alpha\_point\_isFocus}: an $\alpha$-point in $\ker h$ is a focal point of
+  \lean{restrict D h}~\cite[Lemma~2.2(c)]{Ku};
+\item \lean{secB\_sound}, \lean{focalB\_iff}, \lean{isFocusB\_iff}, \lean{alphaB\_iff},
+  \lean{beta5B\_iff}: soundness and equivalence of the Boolean tests used in the examples and counts.
+\end{itemize}
+Theorems with hypotheses:
+\begin{itemize}
+\item \lean{alpha\_le\_15\_of\_SB1\_SB2}: under \lean{SB1} and \lean{SB2}, a list of distinct
+  $\alpha$-points of a design has length at most 15;
+\item \lean{nonalpha\_ge\_112\_of\_SB1\_SB2}: under \lean{SB1} and \lean{SB2}, at least 112 of the 127
+  points are not $\alpha$-points;
+\item \lean{nonbeta\_ge\_2032\_of\_SB1}: there are 2667 canonical pairs, and under \lean{SB1} at least
+  2032 of them are not $\beta$-flats.
+\end{itemize}
+The exact statements, with the 108 definitions they use, are in \lean{STATEMENTS.txt}.
+
+\section{Proofs}
+
+\subsection{Sections}
+
+In a section the 45 blocks follow from $63\cdot 5=7\,|K|$. A five-subspace containing $b$ blocks
+satisfies $31\cdot 5=7b+3(45-b)$, so $b=5$. If the five blocks of $\ker f$ pass through $P$, their other
+points partition the rest of $\ker f$, so every block through $P$ lies in $\ker f$; this gives
+\lean{focal\_iff}, \lean{focal\_cover} and the uniqueness statements. Two focal points of one $f$ would put a line into five blocks; two distinct $f$ for one $P$ would put five blocks through $P$ into a solid, which has only 15 points. The four examples are checked by
+Boolean tests evaluated by the kernel (\lean{decide +kernel}): \lean{secB} for the section axioms,
+\lean{focalB} for every pair $(f,P)$, and list tests for the annihilators, the alternating form and the
+weights. \lean{section4D} is the section of~\cite[Appendix~B]{Ku}.
+
+\subsection{From designs to sections}
+
+If $D$ is a design and $h\ne 0$, the blocks inside $\ker h$ are planes of $\ker h\cong\F_2^6$. A point
+$P$ of $\ker h$ lies on 21 blocks of $D$; each of the 31 lines through $P$ in $\ker h$ lies on exactly
+one of them, a block inside $\ker h$ contains three such lines and any other block one, so
+$3b+(21-b)=31$ and exactly $b=5$ blocks through $P$ lie in $\ker h$. Two blocks share no line. The
+coordinate change \lean{Dh h} is linear and injective on $\ker h$, so \lean{restrict D h} is an abstract
+section. If $P\in\ker h$ is an $\alpha$-point, two blocks $B\ne B'$ through $P$ inside $\ker h$ span a
+five-subspace with at least five blocks through $P$, all inside $\ker h$; this five-subspace is a
+$\beta$-flat of the section with focal point $P$.
+
+\subsection{At most 15 $\alpha$-points}
+
+Let $A$ be a list of $n$ distinct $\alpha$-points and choose $h^*$ with the largest number $m$ of
+$\alpha$-points in $\ker h^*$. Their images are $m$ distinct focal points of the section of $h^*$. For a
+hyperplane $g\ne h^*$ every point of $A$ lies in exactly one or in all three of $\ker h^*$, $\ker g$,
+$\ker(h^*\oplus g)$, hence $n+2\,|A\cap\ker h^*\cap\ker g|\le 3m$. In section coordinates:
+$n+2z(k)\le 3m$ for every nonzero functional $k$, where $z(k)$ is the number of the $m$ focal points
+killed by $k$.
+\begin{itemize}
+\item If $m\le 4$, some $k$ kills all of them: $n\le m$.
+\item If $5\le m\le 8$, some $k$ kills five: $n\le 3m-10\le 14$.
+\item If $m = 9$, the functionals killing four chosen focal points form a space of dimension at least 2; of three of them, $k_1,k_2,k_1+k_2$ with $k_1,k_2$ independent, each remaining point is killed by at least one, so one of them kills at least two of the other five, six in all: $n\le 27-12=15$.
+\item If $m\ge 10$ and the $m$ images of $\alpha$-points do not span, some $k$ kills all: $n\le m\le 15$ by \lean{SB1}.
+\item If $m\ge 10$ and the $m$ images of $\alpha$-points span, \lean{SB2} gives $m\le 11$ and $k$ with $z(k)\ge m-2$:
+  $n\le m+4\le 15$.
+\end{itemize}
+The first three cases use no hypothesis. Since $D$ has 127 points, at least $127-15=112$ are not
+$\alpha$-points.
+
+\subsection{Five-subspaces that are not $\beta$-flats}
+
+Fix $x\ne 0$. If $\ker x\cap\ker y$ is a $\beta$ five-subspace of $D$, its image is a $\beta$-flat of the
+section of $x$; under \lean{SB1} (focal points and $\beta$-flats correspond, \lean{focal\_unique\_f}, \lean{focal\_unique\_P}) the section has at most 15 $\beta$-flats, and at most two $y$ give the
+same functional on $\ker x$. So $x$ lies in at most 30 ordered $\beta$ pairs $(x,y)$. A five-subspace is
+$\ker x\cap\ker y$ for exactly the six ordered pairs of distinct elements of $\{x,y,x\oplus y\}$, so at
+most $127\cdot 30/6=635$ of the 2667 canonical pairs are $\beta$, and at least 2032 are not. This is the
+counting of~\cite[Corollary~6.12]{Ku} with 48 non-focal points per section in place of 41.
+
+\section{The hypotheses SB1 and SB2}
+
+\lean{SB1} is Badalov's theorem \cite{Ba} answering \cite[Problem~8.2]{Ku}; the proof reduces, by Kurz's focal polarity, to finite cases settled by exhaustive computer search.
+For spanning focal sets the known upper bounds are 19 in the polarized case (Kurz \cite[Theorem~5.7]{Ku}), 17 (Braun \cite[Lemma~2]{Br}) and 13 (Badalov \cite{Ba}); \lean{SB2} is sharper, and the examples \lean{section6D} and \lean{section6Db} show that 11 spanning focal points occur.
+
+For a focal point $p$ let $G(p)$ be its $\beta$-flat. The author's support for \lean{SB2} is an exhaustive computer search, included in the package as
+\lean{search/sb2\_search.c} with its output \lean{search/sb2\_search.log}. For focal points $p\ne q$, $q\in G(p)$
+holds iff $p$ and $q$ share a block, so the normals $a_p$ of the $\beta$-flats $G(p)$ satisfy
+$a_p(q) = a_q(p)$ and $a_p(p) = 0$ and define an alternating form $B$ on $\F_2^6$ once the focal points
+span it (\cite[Lemmas 5.1, 5.3]{Ku}). Its radical contains no focal point, and distinct focal points have
+distinct normals, so rank 2 would allow at most three of them; with at least 10 the rank is 6 or 4.
+All alternating forms of one rank are equivalent under $GL(6,2)$, so $B$ is fixed: the standard
+symplectic form for rank 6, and for rank 4 the form with radical $\langle 16,32\rangle$. A spanning list of 12
+or more focal points contains a spanning sublist of exactly 12, so it suffices to examine spanning
+lists of 10, 11 and 12 focal points.
+
+A vertex is a point $p$ outside the radical together with five blocks through $p$ that cover $p^\perp$
+and pairwise meet only in $p$, i.e. a line spread of $p^\perp/p$. Two vertices are compatible if their
+points differ and are not congruent modulo the radical, two distinct blocks never share a line, and
+every block of one vertex that contains the point of the other vertex is also a block of the other vertex. A list of
+focal points of a section, each with its five blocks, is a set of pairwise compatible vertices. For
+rank 6 this graph has 3{,}528 vertices and 1{,}874{,}880 edges, for rank 4 it has 3{,}360 and 1{,}751{,}040.
+Using the group of the form (orders 1{,}451{,}520 and 1{,}105{,}920), the first vertex of a clique is taken
+from the orbit representatives and the second from the orbits of the stabilizer of the first; the
+remaining vertices come from orbits of equal or larger index. Every clique of 10, 11 or 12 vertices
+whose points span $\F_2^6$ is tested for completion to a section by an exhaustive search that
+enumerates all completions, with every point on exactly five blocks and no line on two blocks.
+
+For rank 6 there are 717{,}760, 135{,}092 and 10{,}212 spanning cliques of sizes 10, 11 and 12, and none
+completes. For rank 4 there are 931, 72 and 0. The 10- and 11-point cliques have 372 completions in
+all (one section may arise from several cliques; they give 48 distinct sets of blocks), and every
+completed section has exactly 11 focal points with the weight distribution of \lean{section6D\_weights}.
+On every prescribed list of 10 or 11 focal points some nonzero functional takes the value 1 at most
+twice. Hence \lean{SB2} holds. As controls, the search recovers \lean{section6D} and \lean{section6Db} from their
+focal points, and it refutes the two stronger statements ``at most 10 entries'' and ``a functional that
+is 1 on at most one entry''. The two runs take about a minute on a desktop computer. The search is
+not formalized, and no theorem depends on it: \lean{SB1} and \lean{SB2} enter only as hypotheses.
+
+\section{Formal verification}
+
+The Lean development has 20 modules, Lean~4.37.1 core only, built serially with
+\lean{autoImplicit=false} and \lean{warningAsError=true}. \lean{verify.py} runs \lean{\#print axioms} on
+all 1,091 declarations and traces every declaration directly (485 theorems, 0 axioms;
+compiler auxiliaries are counted separately). The export is accepted by \lean{leanchecker} and by
+\lean{nanoda} with \lean{permitted\_axioms []} (2,013 declarations). The statements of the
+21 theorems and the 108 definitions they depend on are printed by Lean and compared with
+\lean{STATEMENTS.txt}; the two hypotheses are definitions of type \lean{Prop}, so they appear there with
+their full text. \lean{verify.py {-}{-}force-fail} plants faults one at a time (among them a weakened
+statement, a \lean{sorry}, an axiom, a changed literal in the export and a planted error in each row of
+the integer checker) and checks that each one is rejected.
+
+\section{Independent integer checks}
+
+\lean{check/integer\_check.py} uses Python integers only and shares no code with the Lean development.
+It compares \lean{data/sections.json} with the lists in the Lean sources, checks the section axioms of
+the four examples, recomputes all focal points and $\beta$-flats from the $63\times 63$ pairs $(f,P)$,
+the dimensions of the spans, the alternating form, its radical and the weight distributions, and the
+counts 2667, 635, 2032 and the case analysis of Section 4.3 (30,387
+checks, \lean{BAD=0}).
+The search program of Section 5 is in \lean{search/}; \lean{verify.py} checks its file and the numbers of its log, and does not compile it.
+
+\section{Related work}
+
+Kiermaier~\cite{Ki} introduced the $\alpha$-point approach and Kurz~\cite{Ku} abstract hyperplane
+sections. Badalov \cite{Ba} determined the maximum 15 of focal points, which was also stated in \cite{V3} and \cite{He} (Section 1); Braun~\cite{Br}
+proved at most 22 $\alpha$-points and checked part of his computation in Lean~4~\cite{BrL};
+Badalov~\cite{Ba} proved at most 21. The Lean project of TheorySwampland~\cite{TS} proves at most 21
+$\alpha$-points and at least 106 non-$\alpha$-points with Mathlib, depending on the axioms
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+\section*{AI-assisted research disclosure}
+
+Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. I directed the research, set the verification standards, reviewed all results, and take full responsibility for the content.
+
+\begin{thebibliography}{BrL}
+\bibitem{Ba} E.~Badalov, Extremal focal sets in binary hyperplane sections, figshare,
+  doi:10.6084/m9.figshare.35185684.v1 (2026).
+\bibitem{BEOVW} M.~Braun, T.~Etzion, P.~R.~J. \"Osterg{\aa}rd, A.~Vardy, A.~Wassermann, Existence of
+  $q$-analogs of Steiner systems, \emph{Forum Math. Pi} 4 (2016) e7.
+\bibitem{BKN} M.~Braun, M.~Kiermaier, A.~Naki\'c, On the automorphism group of a binary $q$-analog of the
+  Fano plane, \emph{European J. Combin.} 51 (2016) 443--457.
+\bibitem{Br} M.~Braun, At most twenty-two alpha-points in a binary $q$-Fano plane, arXiv:2612.20612
+  (2026).
+\bibitem{BrL} M.~Braun, A Lean 4 check of the dense-section exclusion for binary $q$-Fano planes, Zenodo,
+  doi:10.5281/zenodo.25150273 (2026).
+\bibitem{He} Z. He, The exact maximum of focal flats in binary hyperplane sections, Zenodo, doi:10.5281/zenodo.24700452 (2026); removed from Zenodo on 2026-12-18.
+\bibitem{V3} calgulbenkian, binary-q-fano-plane-s2-2-3-7: p3 is not reachable as stated (the alpha'-point maximum is 15), pull request \#1169 to elder-plinius/V3R1T4S, GitHub, 18 November 2026 (open).
+\bibitem{HS} O.~Heden, P.~A. Sissokho, On the existence of a (2,3)-spread in V(7,2), \emph{Ars Combin.}
+  124 (2016) 161--164.
+\bibitem{Ki} M.~Kiermaier, On $\alpha$-points of $q$-analogs of the Fano plane, \emph{Des. Codes
+  Cryptogr.} 90 (2022) 1335--1345, arXiv:2105.00365.
+\bibitem{KKW} M.~Kiermaier, S.~Kurz, A.~Wassermann, The order of the automorphism group of a binary
+  $q$-analog of the Fano plane is at most two, \emph{Des. Codes Cryptogr.} 86 (2018) 239--250.
+\bibitem{Ku} S.~Kurz, Alpha-points of a putative binary $q$-analog of the Fano plane, arXiv:2611.30333v1
+  (2026).
+\bibitem{Th} S.~Thomas, Designs over finite fields, \emph{Geom. Dedicata} 24 (1987) 237--242.
+\bibitem{TS} TheorySwampland, \lean{binary-q-fano-plane{-}{-}lean}, GitHub, commit a5ea7ee (2026).
+\end{thebibliography}
+
+\end{document}

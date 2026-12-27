@@ -1,0 +1,1806 @@
+== definitions 108 (def 108, inductive 0) ==
+[FanoSections.Sections.Examples]
+def FanoSections.AnnList : List (List Nat) → List Nat → Prop :=
+  fun K A =>
+  ∀ (h : Nat),
+    instLTNat.lt h 64 →
+      Iff (∀ (P : Nat), FanoSections.IsFocus K P → Eq (FanoSections.dt h P) 0)
+        (Eq (FanoSections.inB h A) Bool.true)
+
+[FanoSections.Design.NonBetaCount]
+def FanoSections.Beta5 : List (List Nat) → Nat → Nat → Prop :=
+  fun D x y =>
+  Exists fun P =>
+    And (instLENat.le 1 P)
+      (And (instLTNat.lt P 128)
+        (And (Eq (FanoSections.dt x P) 0)
+          (And (Eq (FanoSections.dt y P) 0)
+            (∀ (B : List Nat),
+              List.instMembership.mem D B →
+                FanoSections.InKer x B →
+                  FanoSections.InKer y B → Eq (FanoSections.inB P B) Bool.true))))
+
+[FanoSections.Geometry.Planes]
+def FanoSections.Closed : List Nat → Prop :=
+  fun B =>
+  ∀ (x y : Nat),
+    Eq (FanoSections.inB x B) Bool.true →
+      Eq (FanoSections.inB y B) Bool.true →
+        Ne x y → Eq (FanoSections.inB (FanoSections.vx x y) B) Bool.true
+
+[FanoSections.Design.NonBetaCount]
+def FanoSections.DS : (Nat → Nat → Bool) → Nat :=
+  fun f => FanoSections.sumN (fun x => FanoSections.cnt (fun y => f x y) 128) 128
+
+[FanoSections.Design.HyperplaneCoordinates]
+def FanoSections.Dh : Nat → Nat → Nat :=
+  fun h x => FanoSections.evm (FanoSections.dcols h) x
+
+[FanoSections.Foundations.Lists]
+def FanoSections.Dist : List Nat → Prop :=
+  fun x => List.brecOn x FanoSections.Dist._f
+
+[FanoSections.Foundations.Lists]
+def FanoSections.Dist._f : (x : List Nat) → List.below x → Prop :=
+  fun x f =>
+  FanoSections.inB.match_1 (fun x => List.below x → Prop) x (fun _ x => True)
+    (fun a l x => And (Eq (FanoSections.inB a l) Bool.false) x.1) f
+
+[FanoSections.Sections.Definitions]
+def FanoSections.Focal : List (List Nat) → Nat → Nat → Prop :=
+  fun K f P =>
+  And (instLENat.le 1 f)
+    (And (instLTNat.lt f 64)
+      (And (instLENat.le 1 P)
+        (And (instLTNat.lt P 64)
+          (∀ (B : List Nat),
+            List.instMembership.mem K B →
+              FanoSections.InKer f B → Eq (FanoSections.inB P B) Bool.true))))
+
+[FanoSections.Sections.Examples]
+def FanoSections.FormWit : List (List Nat) → List Nat → List Nat → Prop :=
+  fun K rows R =>
+  And
+    (∀ (x y : Nat),
+      instLTNat.lt x 64 →
+        instLTNat.lt y 64 →
+          Eq (FanoSections.dt (FanoSections.fa rows x) y)
+            (FanoSections.dt (FanoSections.fa rows y) x))
+    (And (∀ (x : Nat), instLTNat.lt x 64 → Eq (FanoSections.dt (FanoSections.fa rows x) x) 0)
+      (And (∀ (P : Nat), FanoSections.IsFocus K P → FanoSections.Focal K (FanoSections.fa rows P) P)
+        (∀ (x : Nat),
+          instLTNat.lt x 64 →
+            Iff (∀ (y : Nat), instLTNat.lt y 64 → Eq (FanoSections.dt (FanoSections.fa rows x) y) 0)
+              (Eq (FanoSections.inB x R) Bool.true))))
+
+[FanoSections.Sections.Definitions]
+def FanoSections.InKer : Nat → List Nat → Prop :=
+  fun f B => ∀ (y : Nat), Eq (FanoSections.inB y B) Bool.true → Eq (FanoSections.dt f y) 0
+
+[FanoSections.Geometry.Planes]
+def FanoSections.InRange : Nat → List Nat → Prop :=
+  fun N B =>
+  ∀ (x : Nat), Eq (FanoSections.inB x B) Bool.true → And (instLENat.le 1 x) (instLTNat.lt x N)
+
+[FanoSections.Design.Restriction]
+def FanoSections.IsAlpha : List (List Nat) → Nat → Prop :=
+  fun D P =>
+  And (instLENat.le 1 P)
+    (And (instLTNat.lt P 128)
+      (∀ (B C : List Nat),
+        List.instMembership.mem D B →
+          List.instMembership.mem D C →
+            Eq (FanoSections.inB P B) Bool.true →
+              Eq (FanoSections.inB P C) Bool.true →
+                Ne B C →
+                  ∀ (g h : Nat),
+                    instLENat.le 1 g →
+                      instLTNat.lt g 128 →
+                        instLENat.le 1 h →
+                          instLTNat.lt h 128 →
+                            Ne g h →
+                              FanoSections.InKer g B →
+                                FanoSections.InKer g C →
+                                  FanoSections.InKer h B →
+                                    FanoSections.InKer h C →
+                                      instLENat.le 5
+                                        (FanoSections.cntL
+                                          (fun E =>
+                                            ((FanoSections.inB P E).and
+                                                  (FanoSections.inKerB g E)).and
+                                              (FanoSections.inKerB h E))
+                                          D)))
+
+[FanoSections.Sections.Definitions]
+def FanoSections.IsBeta : List (List Nat) → Nat → Prop :=
+  fun K f => Exists fun P => FanoSections.Focal K f P
+
+[FanoSections.Design.Restriction]
+def FanoSections.IsDesign : List (List Nat) → Prop :=
+  fun D =>
+  And (∀ (B : List Nat), List.instMembership.mem D B → FanoSections.IsPlane 128 B)
+    (∀ (x y : Nat),
+      instLENat.le 1 x →
+        instLTNat.lt x 128 →
+          instLENat.le 1 y →
+            instLTNat.lt y 128 →
+              Ne x y →
+                Eq
+                  (FanoSections.cntL (fun B => (FanoSections.inB x B).and (FanoSections.inB y B)) D)
+                  1)
+
+[FanoSections.Sections.Definitions]
+def FanoSections.IsFocus : List (List Nat) → Nat → Prop :=
+  fun K P => Exists fun f => FanoSections.Focal K f P
+
+[FanoSections.Geometry.Planes]
+def FanoSections.IsPlane : Nat → List Nat → Prop :=
+  fun N B =>
+  And (Eq B.length 7)
+    (And (FanoSections.Dist B) (And (FanoSections.InRange N B) (FanoSections.Closed B)))
+
+[FanoSections.Sections.Definitions]
+def FanoSections.IsSection : List (List Nat) → Prop :=
+  fun K =>
+  And (∀ (B : List Nat), List.instMembership.mem K B → FanoSections.IsPlane 64 B)
+    (And
+      (∀ (x : Nat),
+        instLENat.le 1 x → instLTNat.lt x 64 → Eq (FanoSections.cntL (FanoSections.inB x) K) 5)
+      (FanoSections.LineFree K))
+
+[FanoSections.Sections.Definitions]
+def FanoSections.LineFree : List (List Nat) → Prop :=
+  fun x => List.brecOn x FanoSections.LineFree._f
+
+[FanoSections.Sections.Definitions]
+def FanoSections.LineFree._f : (x : List (List Nat)) → List.below x → Prop :=
+  fun x f =>
+  FanoSections.LineFree.match_1 (fun x => List.below x → Prop) x (fun _ x => True)
+    (fun B K x => And (∀ (C : List Nat), List.instMembership.mem K C → FanoSections.Meet1 B C) x.1)
+    f
+
+[FanoSections.Sections.Definitions]
+def FanoSections.LineFree.match_1 : (motive : List (List Nat) → Sort u_1) →
+  (x : List (List Nat)) →
+    (Unit → motive List.nil) →
+      ((B : List Nat) → (K : List (List Nat)) → motive (List.cons B K)) → motive x :=
+  fun motive x h_1 h_2 => List.casesOn x (h_1 Unit.unit) fun head tail => h_2 head tail
+
+[FanoSections.Sections.Definitions]
+def FanoSections.Meet1 : List Nat → List Nat → Prop :=
+  fun B C =>
+  ∀ (x y : Nat),
+    Eq (FanoSections.inB x B) Bool.true →
+      Eq (FanoSections.inB y B) Bool.true →
+        Eq (FanoSections.inB x C) Bool.true → Eq (FanoSections.inB y C) Bool.true → Eq x y
+
+[FanoSections.Design.NonBetaCount]
+def FanoSections.Ord3 : Nat → Nat → Nat → Bool :=
+  fun a b c => ((instHAdd.hAdd a 1).ble b).and ((instHAdd.hAdd b 1).ble c)
+
+[FanoSections.Design.Hypotheses]
+def FanoSections.SB1 : Prop :=
+  ∀ (K : List (List Nat)),
+  FanoSections.IsSection K →
+    ∀ (l : List Nat),
+      FanoSections.Dist l →
+        (∀ (u : Nat), Eq (FanoSections.inB u l) Bool.true → FanoSections.IsFocus K u) →
+          instLENat.le l.length 15
+
+[FanoSections.Design.Hypotheses]
+def FanoSections.SB2 : Prop :=
+  ∀ (K : List (List Nat)),
+  FanoSections.IsSection K →
+    ∀ (l : List Nat),
+      FanoSections.Dist l →
+        (∀ (u : Nat), Eq (FanoSections.inB u l) Bool.true → FanoSections.IsFocus K u) →
+          FanoSections.SpansL l →
+            instLENat.le 10 l.length →
+              And (instLENat.le l.length 11)
+                (Exists fun k =>
+                  And (instLENat.le 1 k)
+                    (And (instLTNat.lt k 64)
+                      (instLENat.le (FanoSections.cntL (fun u => (FanoSections.dt k u).beq 1) l)
+                        2)))
+
+[FanoSections.Sections.Examples]
+def FanoSections.Spans : List (List Nat) → Prop :=
+  fun K =>
+  ∀ (h : Nat),
+    instLENat.le 1 h →
+      instLTNat.lt h 64 →
+        Exists fun P => And (FanoSections.IsFocus K P) (Eq (FanoSections.dt h P) 1)
+
+[FanoSections.Design.Hypotheses]
+def FanoSections.SpansL : List Nat → Prop :=
+  fun l =>
+  ∀ (k : Nat),
+    instLENat.le 1 k →
+      instLTNat.lt k 64 →
+        Exists fun u => And (Eq (FanoSections.inB u l) Bool.true) (Eq (FanoSections.dt k u) 1)
+
+[FanoSections.Sections.Definitions]
+def FanoSections.allL : {α : Type} → (α → Bool) → List α → Bool :=
+  fun {α} p x => List.brecOn x (FanoSections.allL._f p)
+
+[FanoSections.Sections.Definitions]
+def FanoSections.allL._f : {α : Type} → (α → Bool) → (x : List α) → List.below x → Bool :=
+  fun {α} p x f =>
+  FanoSections.allL.match_1 (fun x => List.below x → Bool) x (fun _ x => Bool.true)
+    (fun a l x => (p a).and x.1) f
+
+[FanoSections.Sections.Definitions]
+def FanoSections.allL.match_1 : {α : Type} →
+  (motive : List α → Sort u_1) →
+    (x : List α) →
+      (Unit → motive List.nil) → ((a : α) → (l : List α) → motive (List.cons a l)) → motive x :=
+  fun {α} motive x h_1 h_2 => List.casesOn x (h_1 Unit.unit) fun head tail => h_2 head tail
+
+[FanoSections.Sections.Definitions]
+def FanoSections.allN : (Nat → Bool) → Nat → Bool :=
+  fun p x => Nat.brecOn x (FanoSections.allN._f p)
+
+[FanoSections.Sections.Definitions]
+def FanoSections.allN._f : (Nat → Bool) → (x : Nat) → Nat.below x → Bool :=
+  fun p x f =>
+  FanoSections.anyN.match_1 (fun x => Nat.below x → Bool) x (fun _ x => Bool.true)
+    (fun n x => Bool.and x.1 (p n)) f
+
+[FanoSections.Design.NonAlphaCount]
+def FanoSections.alphaB : List (List Nat) → Nat → Bool :=
+  fun D P =>
+  ((P.beq 0).not.and ((instHAdd.hAdd P 1).ble 128)).and
+    (FanoSections.allL (fun B => FanoSections.allL (FanoSections.alphaIn D P B) D) D)
+
+[FanoSections.Design.NonAlphaCount]
+def FanoSections.alphaG : List (List Nat) → Nat → List Nat → List Nat → Nat → Bool :=
+  fun D P B C g => (g.beq 0).or (FanoSections.allN (FanoSections.alphaH D P B C g) 128)
+
+[FanoSections.Design.NonAlphaCount]
+def FanoSections.alphaH : List (List Nat) → Nat → List Nat → List Nat → Nat → Nat → Bool :=
+  fun D P B C g h =>
+  ((((((h.beq 0).or (g.beq h)).or (FanoSections.inKerB g B).not).or
+                (FanoSections.inKerB g C).not).or
+            (FanoSections.inKerB h B).not).or
+        (FanoSections.inKerB h C).not).or
+    (Nat.ble 5
+      (FanoSections.cntL
+        (fun E =>
+          ((FanoSections.inB P E).and (FanoSections.inKerB g E)).and (FanoSections.inKerB h E))
+        D))
+
+[FanoSections.Design.NonAlphaCount]
+def FanoSections.alphaIn : List (List Nat) → Nat → List Nat → List Nat → Bool :=
+  fun D P B C =>
+  (((FanoSections.inB P B).not.or (FanoSections.inB P C).not).or (FanoSections.lstEq B C)).or
+    (FanoSections.allN (FanoSections.alphaG D P B C) 128)
+
+[FanoSections.Sections.Definitions]
+def FanoSections.anyN : (Nat → Bool) → Nat → Bool :=
+  fun p x => Nat.brecOn x (FanoSections.anyN._f p)
+
+[FanoSections.Sections.Definitions]
+def FanoSections.anyN._f : (Nat → Bool) → (x : Nat) → Nat.below x → Bool :=
+  fun p x f =>
+  FanoSections.anyN.match_1 (fun x => Nat.below x → Bool) x (fun _ x => Bool.false)
+    (fun n x => Bool.or x.1 (p n)) f
+
+[FanoSections.Sections.Definitions]
+def FanoSections.anyN.match_1 : (motive : Nat → Sort u_1) → (x : Nat) → (Unit → motive 0) → ((n : Nat) → motive n.succ) → motive x :=
+  fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n
+
+[FanoSections.Design.NonBetaCount]
+def FanoSections.b5P : List (List Nat) → Nat → Nat → Nat → Bool :=
+  fun D x y P =>
+  (((P.beq 0).not.and ((FanoSections.dt x P).beq 0)).and ((FanoSections.dt y P).beq 0)).and
+    (FanoSections.allL
+      (fun B =>
+        ((FanoSections.inKerB x B).and (FanoSections.inKerB y B)).not.or (FanoSections.inB P B))
+      D)
+
+[FanoSections.Design.NonBetaCount]
+def FanoSections.beta5B : List (List Nat) → Nat → Nat → Bool :=
+  fun D x y => FanoSections.anyN (FanoSections.b5P D x y) 128
+
+[FanoSections.Sections.ExampleData]
+def FanoSections.betas4D : List Nat :=
+  List.cons 2
+  (List.cons 8
+    (List.cons 10
+      (List.cons 20
+        (List.cons 22
+          (List.cons 28
+            (List.cons 30
+              (List.cons 32
+                (List.cons 34
+                  (List.cons 40
+                    (List.cons 42
+                      (List.cons 52 (List.cons 54 (List.cons 60 (List.cons 62 List.nil))))))))))))))
+
+[FanoSections.Sections.ExampleData]
+def FanoSections.betas5D : List Nat :=
+  List.cons 2
+  (List.cons 7
+    (List.cons 8
+      (List.cons 9
+        (List.cons 11
+          (List.cons 14
+            (List.cons 15
+              (List.cons 32
+                (List.cons 34
+                  (List.cons 39
+                    (List.cons 40
+                      (List.cons 41 (List.cons 43 (List.cons 46 (List.cons 47 List.nil))))))))))))))
+
+[FanoSections.Sections.ExampleData]
+def FanoSections.betas6D : List Nat :=
+  List.cons 1
+  (List.cons 2
+    (List.cons 5
+      (List.cons 6
+        (List.cons 7
+          (List.cons 9
+            (List.cons 10 (List.cons 11 (List.cons 12 (List.cons 13 (List.cons 14 List.nil))))))))))
+
+[FanoSections.Sections.ExampleData]
+def FanoSections.betas6Db : List Nat :=
+  List.cons 2
+  (List.cons 3
+    (List.cons 5
+      (List.cons 6
+        (List.cons 7
+          (List.cons 8
+            (List.cons 10 (List.cons 11 (List.cons 13 (List.cons 14 (List.cons 15 List.nil))))))))))
+
+[FanoSections.Foundations.Lists]
+def FanoSections.bv : Bool → Nat :=
+  fun x => FanoSections.bv.match_1 (fun x => Nat) x (fun _ => 1) fun _ => 0
+
+[FanoSections.Foundations.Lists]
+def FanoSections.bv.match_1 : (motive : Bool → Sort u_1) →
+  (x : Bool) → (Unit → motive Bool.true) → (Unit → motive Bool.false) → motive x :=
+  fun motive x h_1 h_2 => Bool.casesOn x (h_2 Unit.unit) (h_1 Unit.unit)
+
+[FanoSections.Design.NonBetaCount]
+def FanoSections.canon : Nat → Nat → Bool :=
+  fun x y => (x.beq 0).not.and (FanoSections.o1 x y)
+
+[FanoSections.Foundations.Lists]
+def FanoSections.cnt : (Nat → Bool) → Nat → Nat :=
+  fun p x => Nat.brecOn x (FanoSections.cnt._f p)
+
+[FanoSections.Foundations.Lists]
+def FanoSections.cnt._f : (Nat → Bool) → (x : Nat) → Nat.below x → Nat :=
+  fun p x f =>
+  FanoSections.cnt.match_1 (fun x => Nat.below x → Nat) x (fun _ x => 0)
+    (fun n x => instHAdd.hAdd x.1 (FanoSections.bv (p n))) f
+
+[FanoSections.Foundations.Lists]
+def FanoSections.cnt.match_1 : (motive : Nat → Sort u_1) → (x : Nat) → (Unit → motive 0) → ((n : Nat) → motive n.succ) → motive x :=
+  fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n
+
+[FanoSections.Foundations.Lists]
+def FanoSections.cntL : {α : Type} → (α → Bool) → List α → Nat :=
+  fun {α} p x => List.brecOn x (FanoSections.cntL._f p)
+
+[FanoSections.Foundations.Lists]
+def FanoSections.cntL._f : {α : Type} → (α → Bool) → (x : List α) → List.below x → Nat :=
+  fun {α} p x f =>
+  FanoSections.cntL.match_1 (fun x => List.below x → Nat) x (fun _ x => 0)
+    (fun a l x => instHAdd.hAdd (FanoSections.bv (p a)) x.1) f
+
+[FanoSections.Foundations.Lists]
+def FanoSections.cntL.match_1 : {α : Type} →
+  (motive : List α → Sort u_1) →
+    (x : List α) →
+      (Unit → motive List.nil) → ((a : α) → (l : List α) → motive (List.cons a l)) → motive x :=
+  fun {α} motive x h_1 h_2 => List.casesOn x (h_1 Unit.unit) fun head tail => h_2 head tail
+
+[FanoSections.Design.HyperplaneCoordinates]
+def FanoSections.dcJ : Nat → Nat → Nat :=
+  fun j i =>
+  ite (instLTNat.lt i j) (instHPow.hPow 2 i) (ite (Eq i j) 0 (instHPow.hPow 2 (instHSub.hSub i 1)))
+
+[FanoSections.Design.HyperplaneCoordinates]
+def FanoSections.dcols : Nat → List Nat :=
+  fun h => FanoSections.dcolsJ (FanoSections.jb h)
+
+[FanoSections.Design.HyperplaneCoordinates]
+def FanoSections.dcolsJ : Nat → List Nat :=
+  fun j =>
+  List.cons (FanoSections.dcJ j 0)
+    (List.cons (FanoSections.dcJ j 1)
+      (List.cons (FanoSections.dcJ j 2)
+        (List.cons (FanoSections.dcJ j 3)
+          (List.cons (FanoSections.dcJ j 4)
+            (List.cons (FanoSections.dcJ j 5) (List.cons (FanoSections.dcJ j 6) List.nil))))))
+
+[FanoSections.Sections.Checkers]
+def FanoSections.degB : List (List Nat) → Bool :=
+  fun K =>
+  FanoSections.allN (fun x => (x.beq 0).or ((FanoSections.cntL (FanoSections.inB x) K).beq 5)) 64
+
+[FanoSections.Foundations.Lists]
+def FanoSections.distB : List Nat → Bool :=
+  fun x => List.brecOn x FanoSections.distB._f
+
+[FanoSections.Foundations.Lists]
+def FanoSections.distB._f : (x : List Nat) → List.below x → Bool :=
+  fun x f =>
+  FanoSections.inB.match_1 (fun x => List.below x → Bool) x (fun _ x => Bool.true)
+    (fun a l x => (FanoSections.inB a l).not.and x.1) f
+
+[FanoSections.Geometry.Vectors]
+def FanoSections.dp : Nat → Nat → Nat → Nat :=
+  fun x x_1 x_2 => Nat.brecOn (motive := fun x => Nat → Nat → Nat) x FanoSections.dp._f x_1 x_2
+
+[FanoSections.Geometry.Vectors]
+def FanoSections.dp._f : (x : Nat) → Nat.below (motive := fun x => Nat → Nat → Nat) x → Nat → Nat → Nat :=
+  fun x f x_1 x_2 =>
+  FanoSections.xr.match_1 (fun x x_3 x_4 => Nat.below (motive := fun x => Nat → Nat → Nat) x → Nat)
+    x x_1 x_2 (fun x x_3 x_4 => 0)
+    (fun n f x x_3 =>
+      instHMod.hMod
+        (instHAdd.hAdd (instHMul.hMul (instHMod.hMod f 2) (instHMod.hMod x 2))
+          (x_3.1 (instHDiv.hDiv f 2) (instHDiv.hDiv x 2)))
+        2)
+    f
+
+[FanoSections.Geometry.Vectors]
+def FanoSections.dt : Nat → Nat → Nat :=
+  fun f x => FanoSections.dp 7 f x
+
+[FanoSections.Geometry.XorNormalForm]
+def FanoSections.evm : List Nat → Nat → Nat :=
+  fun x x_1 => List.brecOn (motive := fun x => Nat → Nat) x FanoSections.evm._f x_1
+
+[FanoSections.Geometry.XorNormalForm]
+def FanoSections.evm._f : (x : List Nat) → List.below (motive := fun x => Nat → Nat) x → Nat → Nat :=
+  fun x f x_1 =>
+  FanoSections.evm.match_1 (fun x x_2 => List.below (motive := fun x => Nat → Nat) x → Nat) x x_1
+    (fun x x_2 => 0)
+    (fun x ρ m x_2 =>
+      FanoSections.vx (instHMul.hMul x (instHMod.hMod m 2)) (x_2.1 (instHDiv.hDiv m 2)))
+    f
+
+[FanoSections.Geometry.XorNormalForm]
+def FanoSections.evm.match_1 : (motive : List Nat → Nat → Sort u_1) →
+  (x : List Nat) →
+    (x_1 : Nat) →
+      ((x : Nat) → motive List.nil x) →
+        ((x : Nat) → (ρ : List Nat) → (m : Nat) → motive (List.cons x ρ) m) → motive x x_1 :=
+  fun motive x x_1 h_1 h_2 => List.casesOn x (h_1 x_1) fun head tail => h_2 head tail x_1
+
+[FanoSections.Sections.Examples]
+def FanoSections.fa : List Nat → Nat → Nat :=
+  fun x x_1 => List.brecOn (motive := fun x => Nat → Nat) x FanoSections.fa._f x_1
+
+[FanoSections.Sections.Examples]
+def FanoSections.fa._f : (x : List Nat) → List.below (motive := fun x => Nat → Nat) x → Nat → Nat :=
+  fun x f x_1 =>
+  FanoSections.fa.match_1 (fun x x_2 => List.below (motive := fun x => Nat → Nat) x → Nat) x x_1
+    (fun x x_2 => 0)
+    (fun r rs x x_2 =>
+      FanoSections.vx (instHMul.hMul r (instHMod.hMod x 2)) (x_2.1 (instHDiv.hDiv x 2)))
+    f
+
+[FanoSections.Sections.Examples]
+def FanoSections.fa.match_1 : (motive : List Nat → Nat → Sort u_1) →
+  (x : List Nat) →
+    (x_1 : Nat) →
+      ((x : Nat) → motive List.nil x) →
+        ((r : Nat) → (rs : List Nat) → (x : Nat) → motive (List.cons r rs) x) → motive x x_1 :=
+  fun motive x x_1 h_1 h_2 => List.casesOn x (h_1 x_1) fun head tail => h_2 head tail x_1
+
+[FanoSections.Sections.CheckerTools]
+def FanoSections.filtL : {α : Type} → (α → Bool) → List α → List α :=
+  fun {α} p x => List.brecOn x (FanoSections.filtL._f p)
+
+[FanoSections.Sections.CheckerTools]
+def FanoSections.filtL._f : {α : Type} → (α → Bool) → (x : List α) → List.below x → List α :=
+  fun {α} p x f =>
+  FanoSections.filtL.match_1 (fun x => List.below x → List α) x (fun _ x => List.nil)
+    (fun a l x => ite (Eq (p a) Bool.true) (List.cons a x.1) x.1) f
+
+[FanoSections.Sections.CheckerTools]
+def FanoSections.filtL.match_1 : {α : Type} →
+  (motive : List α → Sort u_1) →
+    (x : List α) →
+      (Unit → motive List.nil) → ((a : α) → (l : List α) → motive (List.cons a l)) → motive x :=
+  fun {α} motive x h_1 h_2 => List.casesOn x (h_1 Unit.unit) fun head tail => h_2 head tail
+
+[FanoSections.Sections.Checkers]
+def FanoSections.focalB : List (List Nat) → Nat → Nat → Bool :=
+  fun K f P =>
+  ((((Nat.ble 1 f).and ((instHAdd.hAdd f 1).ble 64)).and (Nat.ble 1 P)).and
+        ((instHAdd.hAdd P 1).ble 64)).and
+    (FanoSections.allL (fun B => (FanoSections.inKerB f B).not.or (FanoSections.inB P B)) K)
+
+[FanoSections.Sections.ExampleData]
+def FanoSections.foci4D : List Nat :=
+  List.cons 1
+  (List.cons 6
+    (List.cons 7
+      (List.cons 8
+        (List.cons 9
+          (List.cons 14
+            (List.cons 15
+              (List.cons 18
+                (List.cons 19
+                  (List.cons 20
+                    (List.cons 21
+                      (List.cons 26 (List.cons 27 (List.cons 28 (List.cons 29 List.nil))))))))))))))
+
+[FanoSections.Sections.ExampleData]
+def FanoSections.foci5D : List Nat :=
+  List.cons 2
+  (List.cons 6
+    (List.cons 8
+      (List.cons 11
+        (List.cons 13
+          (List.cons 14
+            (List.cons 15
+              (List.cons 16
+                (List.cons 18
+                  (List.cons 22
+                    (List.cons 24
+                      (List.cons 27 (List.cons 29 (List.cons 30 (List.cons 31 List.nil))))))))))))))
+
+[FanoSections.Sections.ExampleData]
+def FanoSections.foci6D : List Nat :=
+  List.cons 3
+  (List.cons 4
+    (List.cons 5
+      (List.cons 8
+        (List.cons 10
+          (List.cons 13
+            (List.cons 14 (List.cons 22 (List.cons 27 (List.cons 55 (List.cons 57 List.nil))))))))))
+
+[FanoSections.Sections.ExampleData]
+def FanoSections.foci6Db : List Nat :=
+  List.cons 2
+  (List.cons 5
+    (List.cons 7
+      (List.cons 8
+        (List.cons 9
+          (List.cons 13
+            (List.cons 14 (List.cons 42 (List.cons 47 (List.cons 59 (List.cons 60 List.nil))))))))))
+
+[FanoSections.Sections.Examples]
+def FanoSections.fwt : List Nat → Nat → Nat :=
+  fun L h => FanoSections.cntL (fun P => (FanoSections.dt h P).beq 1) L
+
+[FanoSections.Foundations.Lists]
+def FanoSections.inB : Nat → List Nat → Bool :=
+  fun x x_1 => List.brecOn x_1 (FanoSections.inB._f x)
+
+[FanoSections.Foundations.Lists]
+def FanoSections.inB._f : Nat → (x : List Nat) → List.below x → Bool :=
+  fun x x_1 f =>
+  FanoSections.inB.match_1 (fun x => List.below x → Bool) x_1 (fun _ x => Bool.false)
+    (fun y l x_2 => (x.beq y).or x_2.1) f
+
+[FanoSections.Foundations.Lists]
+def FanoSections.inB.match_1 : (motive : List Nat → Sort u_1) →
+  (x : List Nat) →
+    (Unit → motive List.nil) → ((y : Nat) → (l : List Nat) → motive (List.cons y l)) → motive x :=
+  fun motive x h_1 h_2 => List.casesOn x (h_1 Unit.unit) fun head tail => h_2 head tail
+
+[FanoSections.Sections.Definitions]
+def FanoSections.inKerB : Nat → List Nat → Bool :=
+  fun f B => FanoSections.allL (fun y => (FanoSections.dt f y).beq 0) B
+
+[FanoSections.Sections.Checkers]
+def FanoSections.isFocusB : List (List Nat) → Nat → Bool :=
+  fun K P =>
+  ((Nat.ble 1 P).and ((instHAdd.hAdd P 1).ble 64)).and
+    (FanoSections.anyN
+      (fun f =>
+        (Nat.ble 1 f).and
+          (FanoSections.allL (fun B => (FanoSections.inB P B).not.or (FanoSections.inKerB f B)) K))
+      64)
+
+[FanoSections.Design.HyperplaneCoordinates]
+def FanoSections.jb : Nat → Nat :=
+  fun h => FanoSections.lowb 7 h
+
+[FanoSections.Sections.Checkers]
+def FanoSections.lineFreeB : List (List Nat) → Bool :=
+  fun x => List.brecOn x FanoSections.lineFreeB._f
+
+[FanoSections.Sections.Checkers]
+def FanoSections.lineFreeB._f : (x : List (List Nat)) → List.below x → Bool :=
+  fun x f =>
+  FanoSections.lineFreeB.match_1 (fun x => List.below x → Bool) x (fun _ x => Bool.true)
+    (fun B K x => (FanoSections.allL (fun C => FanoSections.meet1B B C) K).and x.1) f
+
+[FanoSections.Sections.Checkers]
+def FanoSections.lineFreeB.match_1 : (motive : List (List Nat) → Sort u_1) →
+  (x : List (List Nat)) →
+    (Unit → motive List.nil) →
+      ((B : List Nat) → (K : List (List Nat)) → motive (List.cons B K)) → motive x :=
+  fun motive x h_1 h_2 => List.casesOn x (h_1 Unit.unit) fun head tail => h_2 head tail
+
+[FanoSections.Design.HyperplaneCoordinates]
+def FanoSections.lowb : Nat → Nat → Nat :=
+  fun x x_1 => Nat.brecOn (motive := fun x => Nat → Nat) x FanoSections.lowb._f x_1
+
+[FanoSections.Design.HyperplaneCoordinates]
+def FanoSections.lowb._f : (x : Nat) → Nat.below (motive := fun x => Nat → Nat) x → Nat → Nat :=
+  fun x f x_1 =>
+  FanoSections.lowb.match_1 (fun x x_2 => Nat.below (motive := fun x => Nat → Nat) x → Nat) x x_1
+    (fun x x_2 => 0)
+    (fun k h x => ite (Eq (instHMod.hMod h 2) 1) 0 (instHAdd.hAdd (x.1 (instHDiv.hDiv h 2)) 1)) f
+
+[FanoSections.Design.HyperplaneCoordinates]
+def FanoSections.lowb.match_1 : (motive : Nat → Nat → Sort u_1) →
+  (x x_1 : Nat) → ((x : Nat) → motive 0 x) → ((k h : Nat) → motive k.succ h) → motive x x_1 :=
+  fun motive x x_1 h_1 h_2 => Nat.casesOn x (h_1 x_1) fun n => h_2 n x_1
+
+[FanoSections.Design.NonAlphaCount]
+def FanoSections.lstEq : List Nat → List Nat → Bool :=
+  fun x x_1 => List.brecOn (motive := fun x => List Nat → Bool) x FanoSections.lstEq._f x_1
+
+[FanoSections.Design.NonAlphaCount]
+def FanoSections.lstEq._f : (x : List Nat) → List.below (motive := fun x => List Nat → Bool) x → List Nat → Bool :=
+  fun x f x_1 =>
+  FanoSections.lstEq.match_3 (fun x x_2 => List.below (motive := fun x => List Nat → Bool) x → Bool)
+    x x_1
+    (fun m x =>
+      FanoSections.lstEq.match_1 (fun m => Bool) m (fun _ => Bool.true) fun head tail => Bool.false)
+    (fun a l m x =>
+      FanoSections.lstEq.match_1 (fun m => Bool) m (fun _ => Bool.false) fun b m' =>
+        (a.beq b).and (x.1 m'))
+    f
+
+[FanoSections.Design.NonAlphaCount]
+def FanoSections.lstEq.match_1 : (motive : List Nat → Sort u_1) →
+  (m : List Nat) →
+    (Unit → motive List.nil) →
+      ((head : Nat) → (tail : List Nat) → motive (List.cons head tail)) → motive m :=
+  fun motive m h_1 h_2 => List.casesOn m (h_1 Unit.unit) fun head tail => h_2 head tail
+
+[FanoSections.Design.NonAlphaCount]
+def FanoSections.lstEq.match_3 : (motive : List Nat → List Nat → Sort u_1) →
+  (x x_1 : List Nat) →
+    ((m : List Nat) → motive List.nil m) →
+      ((a : Nat) → (l m : List Nat) → motive (List.cons a l) m) → motive x x_1 :=
+  fun motive x x_1 h_1 h_2 => List.casesOn x (h_1 x_1) fun head tail => h_2 head tail x_1
+
+[FanoSections.Sections.Checkers]
+def FanoSections.meet1B : List Nat → List Nat → Bool :=
+  fun B C =>
+  FanoSections.allL
+    (fun x =>
+      FanoSections.allL
+        (fun y => (x.beq y).or ((FanoSections.inB x C).and (FanoSections.inB y C)).not) B)
+    B
+
+[FanoSections.Design.NonBetaCount]
+def FanoSections.o1 : Nat → Nat → Bool :=
+  fun x y => FanoSections.Ord3 x y (FanoSections.vx x y)
+
+[FanoSections.Sections.Checkers]
+def FanoSections.planeB : List Nat → Bool :=
+  fun B =>
+  (((B.length.beq 7).and (FanoSections.distB B)).and
+        (FanoSections.allL (fun x => (Nat.ble 1 x).and ((instHAdd.hAdd x 1).ble 64)) B)).and
+    (FanoSections.allL
+      (fun x =>
+        FanoSections.allL (fun y => (x.beq y).or (FanoSections.inB (FanoSections.vx x y) B)) B)
+      B)
+
+[FanoSections.Design.Restriction]
+def FanoSections.restrict : List (List Nat) → Nat → List (List Nat) :=
+  fun D h =>
+  List.map (fun B => List.map (FanoSections.Dh h) B) (FanoSections.filtL (FanoSections.inKerB h) D)
+
+[FanoSections.Sections.Checkers]
+def FanoSections.secB : List (List Nat) → Bool :=
+  fun K =>
+  ((FanoSections.allL FanoSections.planeB K).and (FanoSections.degB K)).and
+    (FanoSections.lineFreeB K)
+
+[FanoSections.Sections.ExampleData]
+def FanoSections.section4D : List (List Nat) :=
+  have x :=
+  have x :=
+    have x :=
+      List.cons
+        (List.cons 15
+          (List.cons 22
+            (List.cons 25 (List.cons 35 (List.cons 44 (List.cons 53 (List.cons 58 List.nil)))))))
+        (List.cons
+          (List.cons 2
+            (List.cons 17
+              (List.cons 19 (List.cons 45 (List.cons 47 (List.cons 60 (List.cons 62 List.nil)))))))
+          (List.cons
+            (List.cons 5
+              (List.cons 18
+                (List.cons 23
+                  (List.cons 33 (List.cons 36 (List.cons 51 (List.cons 54 List.nil)))))))
+            (List.cons
+              (List.cons 7
+                (List.cons 11
+                  (List.cons 12
+                    (List.cons 48 (List.cons 55 (List.cons 59 (List.cons 60 List.nil)))))))
+              (List.cons
+                (List.cons 13
+                  (List.cons 16
+                    (List.cons 29
+                      (List.cons 38 (List.cons 43 (List.cons 54 (List.cons 59 List.nil)))))))
+                (List.cons
+                  (List.cons 15
+                    (List.cons 23
+                      (List.cons 24
+                        (List.cons 32 (List.cons 47 (List.cons 55 (List.cons 56 List.nil)))))))
+                  List.nil)))));
+    List.cons
+      (List.cons 12
+        (List.cons 16
+          (List.cons 28 (List.cons 33 (List.cons 45 (List.cons 49 (List.cons 61 List.nil)))))))
+      (List.cons
+        (List.cons 15
+          (List.cons 21
+            (List.cons 26 (List.cons 33 (List.cons 46 (List.cons 52 (List.cons 59 List.nil)))))))
+        (List.cons
+          (List.cons 2
+            (List.cons 16
+              (List.cons 18 (List.cons 37 (List.cons 39 (List.cons 53 (List.cons 55 List.nil)))))))
+          (List.cons
+            (List.cons 4
+              (List.cons 27
+                (List.cons 31
+                  (List.cons 35 (List.cons 39 (List.cons 56 (List.cons 60 List.nil)))))))
+            (List.cons
+              (List.cons 7
+                (List.cons 10
+                  (List.cons 13
+                    (List.cons 35 (List.cons 36 (List.cons 41 (List.cons 46 List.nil)))))))
+              (List.cons
+                (List.cons 12
+                  (List.cons 17
+                    (List.cons 29
+                      (List.cons 34 (List.cons 46 (List.cons 51 (List.cons 63 List.nil)))))))
+                x)))));
+  have x :=
+    List.cons
+      (List.cons 6
+        (List.cons 24
+          (List.cons 30 (List.cons 33 (List.cons 39 (List.cons 57 (List.cons 63 List.nil)))))))
+      (List.cons
+        (List.cons 9
+          (List.cons 21
+            (List.cons 28 (List.cons 32 (List.cons 41 (List.cons 53 (List.cons 60 List.nil)))))))
+        (List.cons
+          (List.cons 15
+            (List.cons 20
+              (List.cons 27 (List.cons 34 (List.cons 45 (List.cons 54 (List.cons 57 List.nil)))))))
+          (List.cons
+            (List.cons 2
+              (List.cons 9
+                (List.cons 11
+                  (List.cons 52 (List.cons 54 (List.cons 61 (List.cons 63 List.nil)))))))
+            (List.cons
+              (List.cons 4
+                (List.cons 26
+                  (List.cons 30
+                    (List.cons 32 (List.cons 36 (List.cons 58 (List.cons 62 List.nil)))))))
+              (List.cons
+                (List.cons 6
+                  (List.cons 25
+                    (List.cons 31
+                      (List.cons 43 (List.cons 45 (List.cons 50 (List.cons 52 List.nil)))))))
+                x)))));
+  List.cons
+    (List.cons 6
+      (List.cons 11
+        (List.cons 13 (List.cons 51 (List.cons 53 (List.cons 56 (List.cons 62 List.nil)))))))
+    (List.cons
+      (List.cons 9
+        (List.cons 20
+          (List.cons 29 (List.cons 35 (List.cons 42 (List.cons 55 (List.cons 62 List.nil)))))))
+      (List.cons
+        (List.cons 14
+          (List.cons 23
+            (List.cons 25 (List.cons 39 (List.cons 41 (List.cons 48 (List.cons 62 List.nil)))))))
+        (List.cons
+          (List.cons 2
+            (List.cons 8
+              (List.cons 10 (List.cons 49 (List.cons 51 (List.cons 57 (List.cons 59 List.nil)))))))
+          (List.cons
+            (List.cons 4
+              (List.cons 19
+                (List.cons 23
+                  (List.cons 40 (List.cons 44 (List.cons 59 (List.cons 63 List.nil)))))))
+            x))));
+have x :=
+  have x :=
+    List.cons
+      (List.cons 3
+        (List.cons 17
+          (List.cons 18 (List.cons 32 (List.cons 35 (List.cons 49 (List.cons 50 List.nil)))))))
+      (List.cons
+        (List.cons 6
+          (List.cons 10
+            (List.cons 12 (List.cons 32 (List.cons 38 (List.cons 42 (List.cons 44 List.nil)))))))
+        (List.cons
+          (List.cons 8
+            (List.cons 21
+              (List.cons 29 (List.cons 39 (List.cons 47 (List.cons 50 (List.cons 58 List.nil)))))))
+          (List.cons
+            (List.cons 14
+              (List.cons 22
+                (List.cons 24
+                  (List.cons 36 (List.cons 42 (List.cons 50 (List.cons 60 List.nil)))))))
+            (List.cons
+              (List.cons 1
+                (List.cons 10
+                  (List.cons 11
+                    (List.cons 16 (List.cons 17 (List.cons 26 (List.cons 27 List.nil)))))))
+              (List.cons
+                (List.cons 4
+                  (List.cons 18
+                    (List.cons 22
+                      (List.cons 34 (List.cons 38 (List.cons 48 (List.cons 52 List.nil)))))))
+                x)))));
+  List.cons
+    (List.cons 3
+      (List.cons 16
+        (List.cons 19 (List.cons 41 (List.cons 42 (List.cons 57 (List.cons 58 List.nil)))))))
+    (List.cons
+      (List.cons 5
+        (List.cons 27
+          (List.cons 30 (List.cons 41 (List.cons 44 (List.cons 50 (List.cons 55 List.nil)))))))
+      (List.cons
+        (List.cons 8
+          (List.cons 20
+            (List.cons 28 (List.cons 36 (List.cons 44 (List.cons 48 (List.cons 56 List.nil)))))))
+        (List.cons
+          (List.cons 14
+            (List.cons 21
+              (List.cons 27 (List.cons 38 (List.cons 40 (List.cons 51 (List.cons 61 List.nil)))))))
+          (List.cons
+            (List.cons 1
+              (List.cons 8
+                (List.cons 9 (List.cons 22 (List.cons 23 (List.cons 30 (List.cons 31 List.nil)))))))
+            x))));
+have x :=
+  List.cons
+    (List.cons 1
+      (List.cons 4
+        (List.cons 5 (List.cons 24 (List.cons 25 (List.cons 28 (List.cons 29 List.nil)))))))
+    (List.cons
+      (List.cons 3
+        (List.cons 9
+          (List.cons 10 (List.cons 33 (List.cons 34 (List.cons 40 (List.cons 43 List.nil)))))))
+      (List.cons
+        (List.cons 5
+          (List.cons 26
+            (List.cons 31 (List.cons 42 (List.cons 47 (List.cons 48 (List.cons 53 List.nil)))))))
+        (List.cons
+          (List.cons 7
+            (List.cons 25
+              (List.cons 30 (List.cons 40 (List.cons 47 (List.cons 49 (List.cons 54 List.nil)))))))
+          (List.cons
+            (List.cons 14
+              (List.cons 20
+                (List.cons 26
+                  (List.cons 37 (List.cons 43 (List.cons 49 (List.cons 63 List.nil)))))))
+            (List.cons
+              (List.cons 1
+                (List.cons 6
+                  (List.cons 7
+                    (List.cons 18 (List.cons 19 (List.cons 20 (List.cons 21 List.nil)))))))
+              x)))));
+List.cons
+  (List.cons 1
+    (List.cons 2
+      (List.cons 3 (List.cons 12 (List.cons 13 (List.cons 14 (List.cons 15 List.nil)))))))
+  (List.cons
+    (List.cons 3
+      (List.cons 8
+        (List.cons 11 (List.cons 37 (List.cons 38 (List.cons 45 (List.cons 46 List.nil)))))))
+    (List.cons
+      (List.cons 5
+        (List.cons 19
+          (List.cons 22 (List.cons 43 (List.cons 46 (List.cons 56 (List.cons 61 List.nil)))))))
+      (List.cons
+        (List.cons 7
+          (List.cons 24
+            (List.cons 31 (List.cons 34 (List.cons 37 (List.cons 58 (List.cons 61 List.nil)))))))
+        (List.cons
+          (List.cons 13
+            (List.cons 17
+              (List.cons 28 (List.cons 37 (List.cons 40 (List.cons 52 (List.cons 57 List.nil)))))))
+          x))))
+
+[FanoSections.Sections.ExampleData]
+def FanoSections.section5D : List (List Nat) :=
+  have x :=
+  have x :=
+    have x :=
+      List.cons
+        (List.cons 3
+          (List.cons 28
+            (List.cons 31 (List.cons 33 (List.cons 34 (List.cons 61 (List.cons 62 List.nil)))))))
+        (List.cons
+          (List.cons 15
+            (List.cons 22
+              (List.cons 25 (List.cons 38 (List.cons 41 (List.cons 48 (List.cons 63 List.nil)))))))
+          (List.cons
+            (List.cons 13
+              (List.cons 21
+                (List.cons 24
+                  (List.cons 39 (List.cons 42 (List.cons 50 (List.cons 63 List.nil)))))))
+            (List.cons
+              (List.cons 10
+                (List.cons 20
+                  (List.cons 30
+                    (List.cons 33 (List.cons 43 (List.cons 53 (List.cons 63 List.nil)))))))
+              (List.cons
+                (List.cons 5
+                  (List.cons 18
+                    (List.cons 23
+                      (List.cons 40 (List.cons 45 (List.cons 58 (List.cons 63 List.nil)))))))
+                (List.cons
+                  (List.cons 1
+                    (List.cons 26
+                      (List.cons 27
+                        (List.cons 36 (List.cons 37 (List.cons 62 (List.cons 63 List.nil)))))))
+                  List.nil)))));
+    List.cons
+      (List.cons 8
+        (List.cons 21
+          (List.cons 29 (List.cons 32 (List.cons 40 (List.cons 53 (List.cons 61 List.nil)))))))
+      (List.cons
+        (List.cons 4
+          (List.cons 18
+            (List.cons 22 (List.cons 43 (List.cons 47 (List.cons 57 (List.cons 61 List.nil)))))))
+        (List.cons
+          (List.cons 1
+            (List.cons 10
+              (List.cons 11 (List.cons 54 (List.cons 55 (List.cons 60 (List.cons 61 List.nil)))))))
+          (List.cons
+            (List.cons 14
+              (List.cons 19
+                (List.cons 29
+                  (List.cons 35 (List.cons 45 (List.cons 48 (List.cons 62 List.nil)))))))
+            (List.cons
+              (List.cons 9
+                (List.cons 17
+                  (List.cons 24
+                    (List.cons 38 (List.cons 47 (List.cons 55 (List.cons 62 List.nil)))))))
+              (List.cons
+                (List.cons 6
+                  (List.cons 18
+                    (List.cons 20
+                      (List.cons 42 (List.cons 44 (List.cons 56 (List.cons 62 List.nil)))))))
+                x)))));
+  have x :=
+    List.cons
+      (List.cons 1
+        (List.cons 24
+          (List.cons 25 (List.cons 34 (List.cons 35 (List.cons 58 (List.cons 59 List.nil)))))))
+      (List.cons
+        (List.cons 13
+          (List.cons 19
+            (List.cons 30 (List.cons 34 (List.cons 47 (List.cons 49 (List.cons 60 List.nil)))))))
+        (List.cons
+          (List.cons 8
+            (List.cons 17
+              (List.cons 25 (List.cons 37 (List.cons 45 (List.cons 52 (List.cons 60 List.nil)))))))
+          (List.cons
+            (List.cons 6
+              (List.cons 9
+                (List.cons 15
+                  (List.cons 51 (List.cons 53 (List.cons 58 (List.cons 60 List.nil)))))))
+            (List.cons
+              (List.cons 7
+                (List.cons 18
+                  (List.cons 21
+                    (List.cons 41 (List.cons 46 (List.cons 59 (List.cons 60 List.nil)))))))
+              (List.cons
+                (List.cons 14
+                  (List.cons 20
+                    (List.cons 26
+                      (List.cons 39 (List.cons 41 (List.cons 51 (List.cons 61 List.nil)))))))
+                x)))));
+  List.cons
+    (List.cons 11
+      (List.cons 17
+        (List.cons 26 (List.cons 32 (List.cons 43 (List.cons 49 (List.cons 58 List.nil)))))))
+    (List.cons
+      (List.cons 3
+        (List.cons 13
+          (List.cons 14 (List.cons 52 (List.cons 55 (List.cons 57 (List.cons 58 List.nil)))))))
+      (List.cons
+        (List.cons 11
+          (List.cons 23
+            (List.cons 28 (List.cons 39 (List.cons 44 (List.cons 48 (List.cons 59 List.nil)))))))
+        (List.cons
+          (List.cons 9
+            (List.cons 22
+              (List.cons 31 (List.cons 36 (List.cons 45 (List.cons 50 (List.cons 59 List.nil)))))))
+          (List.cons
+            (List.cons 3
+              (List.cons 29
+                (List.cons 30
+                  (List.cons 37 (List.cons 38 (List.cons 56 (List.cons 59 List.nil)))))))
+            x))));
+have x :=
+  have x :=
+    List.cons
+      (List.cons 2
+        (List.cons 5
+          (List.cons 7 (List.cons 48 (List.cons 50 (List.cons 53 (List.cons 55 List.nil)))))))
+      (List.cons
+        (List.cons 10
+          (List.cons 17
+            (List.cons 27 (List.cons 35 (List.cons 41 (List.cons 50 (List.cons 56 List.nil)))))))
+        (List.cons
+          (List.cons 12
+            (List.cons 19
+              (List.cons 31 (List.cons 39 (List.cons 43 (List.cons 52 (List.cons 56 List.nil)))))))
+          (List.cons
+            (List.cons 12
+              (List.cons 23
+                (List.cons 27
+                  (List.cons 34 (List.cons 46 (List.cons 53 (List.cons 57 List.nil)))))))
+            (List.cons
+              (List.cons 15
+                (List.cons 19
+                  (List.cons 28
+                    (List.cons 37 (List.cons 42 (List.cons 54 (List.cons 57 List.nil)))))))
+              (List.cons
+                (List.cons 1
+                  (List.cons 8
+                    (List.cons 9
+                      (List.cons 48 (List.cons 49 (List.cons 56 (List.cons 57 List.nil)))))))
+                x)))));
+  List.cons
+    (List.cons 7
+      (List.cons 27
+        (List.cons 28 (List.cons 40 (List.cons 47 (List.cons 51 (List.cons 52 List.nil)))))))
+    (List.cons
+      (List.cons 4
+        (List.cons 26
+          (List.cons 30 (List.cons 40 (List.cons 44 (List.cons 50 (List.cons 54 List.nil)))))))
+      (List.cons
+        (List.cons 5
+          (List.cons 24
+            (List.cons 29 (List.cons 43 (List.cons 46 (List.cons 51 (List.cons 54 List.nil)))))))
+        (List.cons
+          (List.cons 2
+            (List.cons 20
+              (List.cons 22 (List.cons 32 (List.cons 34 (List.cons 52 (List.cons 54 List.nil)))))))
+          (List.cons
+            (List.cons 6
+              (List.cons 25
+                (List.cons 31
+                  (List.cons 40 (List.cons 46 (List.cons 49 (List.cons 55 List.nil)))))))
+            x))));
+have x :=
+  List.cons
+    (List.cons 2
+      (List.cons 4
+        (List.cons 6 (List.cons 33 (List.cons 35 (List.cons 37 (List.cons 39 List.nil)))))))
+    (List.cons
+      (List.cons 5
+        (List.cons 8
+          (List.cons 13 (List.cons 33 (List.cons 36 (List.cons 41 (List.cons 44 List.nil)))))))
+      (List.cons
+        (List.cons 7
+          (List.cons 11
+            (List.cons 12 (List.cons 33 (List.cons 38 (List.cons 42 (List.cons 45 List.nil)))))))
+        (List.cons
+          (List.cons 4
+            (List.cons 10
+              (List.cons 14 (List.cons 32 (List.cons 36 (List.cons 42 (List.cons 46 List.nil)))))))
+          (List.cons
+            (List.cons 3
+              (List.cons 12
+                (List.cons 15
+                  (List.cons 32 (List.cons 35 (List.cons 44 (List.cons 47 List.nil)))))))
+            (List.cons
+              (List.cons 2
+                (List.cons 21
+                  (List.cons 23
+                    (List.cons 36 (List.cons 38 (List.cons 49 (List.cons 51 List.nil)))))))
+              x)))));
+List.cons
+  (List.cons 1
+    (List.cons 2
+      (List.cons 3 (List.cons 16 (List.cons 17 (List.cons 18 (List.cons 19 List.nil)))))))
+  (List.cons
+    (List.cons 4
+      (List.cons 8
+        (List.cons 12 (List.cons 16 (List.cons 20 (List.cons 24 (List.cons 28 List.nil)))))))
+    (List.cons
+      (List.cons 6
+        (List.cons 11
+          (List.cons 13 (List.cons 16 (List.cons 22 (List.cons 27 (List.cons 29 List.nil)))))))
+      (List.cons
+        (List.cons 7
+          (List.cons 9
+            (List.cons 14 (List.cons 16 (List.cons 23 (List.cons 25 (List.cons 30 List.nil)))))))
+        (List.cons
+          (List.cons 5
+            (List.cons 10
+              (List.cons 15 (List.cons 16 (List.cons 21 (List.cons 26 (List.cons 31 List.nil)))))))
+          x))))
+
+[FanoSections.Sections.ExampleData]
+def FanoSections.section6D : List (List Nat) :=
+  have x :=
+  have x :=
+    have x :=
+      List.cons
+        (List.cons 3
+          (List.cons 13
+            (List.cons 14 (List.cons 48 (List.cons 51 (List.cons 61 (List.cons 62 List.nil)))))))
+        (List.cons
+          (List.cons 12
+            (List.cons 21
+              (List.cons 25 (List.cons 38 (List.cons 42 (List.cons 51 (List.cons 63 List.nil)))))))
+          (List.cons
+            (List.cons 5
+              (List.cons 10
+                (List.cons 15
+                  (List.cons 48 (List.cons 53 (List.cons 58 (List.cons 63 List.nil)))))))
+            (List.cons
+              (List.cons 3
+                (List.cons 29
+                  (List.cons 30
+                    (List.cons 33 (List.cons 34 (List.cons 60 (List.cons 63 List.nil)))))))
+              (List.cons
+                (List.cons 2
+                  (List.cons 20
+                    (List.cons 22
+                      (List.cons 41 (List.cons 43 (List.cons 61 (List.cons 63 List.nil)))))))
+                (List.cons
+                  (List.cons 1
+                    (List.cons 6
+                      (List.cons 7
+                        (List.cons 56 (List.cons 57 (List.cons 62 (List.cons 63 List.nil)))))))
+                  List.nil)))));
+    List.cons
+      (List.cons 8
+        (List.cons 17
+          (List.cons 25 (List.cons 36 (List.cons 44 (List.cons 53 (List.cons 61 List.nil)))))))
+      (List.cons
+        (List.cons 5
+          (List.cons 18
+            (List.cons 23 (List.cons 42 (List.cons 47 (List.cons 56 (List.cons 61 List.nil)))))))
+        (List.cons
+          (List.cons 1
+            (List.cons 26
+              (List.cons 27 (List.cons 38 (List.cons 39 (List.cons 60 (List.cons 61 List.nil)))))))
+          (List.cons
+            (List.cons 10
+              (List.cons 21
+                (List.cons 31
+                  (List.cons 33 (List.cons 43 (List.cons 52 (List.cons 62 List.nil)))))))
+            (List.cons
+              (List.cons 4
+                (List.cons 24
+                  (List.cons 28
+                    (List.cons 34 (List.cons 38 (List.cons 58 (List.cons 62 List.nil)))))))
+              (List.cons
+                (List.cons 2
+                  (List.cons 9
+                    (List.cons 11
+                      (List.cons 53 (List.cons 55 (List.cons 60 (List.cons 62 List.nil)))))))
+                x)))));
+  have x :=
+    List.cons
+      (List.cons 9
+        (List.cons 19
+          (List.cons 26 (List.cons 33 (List.cons 40 (List.cons 50 (List.cons 59 List.nil)))))))
+      (List.cons
+        (List.cons 15
+          (List.cons 22
+            (List.cons 25 (List.cons 34 (List.cons 45 (List.cons 52 (List.cons 59 List.nil)))))))
+        (List.cons
+          (List.cons 13
+            (List.cons 21
+              (List.cons 24 (List.cons 35 (List.cons 46 (List.cons 54 (List.cons 59 List.nil)))))))
+          (List.cons
+            (List.cons 12
+              (List.cons 18
+                (List.cons 30
+                  (List.cons 37 (List.cons 41 (List.cons 55 (List.cons 59 List.nil)))))))
+            (List.cons
+              (List.cons 15
+                (List.cons 23
+                  (List.cons 24
+                    (List.cons 36 (List.cons 43 (List.cons 51 (List.cons 60 List.nil)))))))
+              (List.cons
+                (List.cons 4
+                  (List.cons 8
+                    (List.cons 12
+                      (List.cons 48 (List.cons 52 (List.cons 56 (List.cons 60 List.nil)))))))
+                x)))));
+  List.cons
+    (List.cons 14
+      (List.cons 23
+        (List.cons 25 (List.cons 32 (List.cons 46 (List.cons 55 (List.cons 57 List.nil)))))))
+    (List.cons
+      (List.cons 11
+        (List.cons 18
+          (List.cons 25 (List.cons 35 (List.cons 40 (List.cons 49 (List.cons 58 List.nil)))))))
+      (List.cons
+        (List.cons 14
+          (List.cons 19
+            (List.cons 29 (List.cons 39 (List.cons 41 (List.cons 52 (List.cons 58 List.nil)))))))
+        (List.cons
+          (List.cons 12
+            (List.cons 23
+              (List.cons 27 (List.cons 33 (List.cons 45 (List.cons 54 (List.cons 58 List.nil)))))))
+          (List.cons
+            (List.cons 10
+              (List.cons 17
+                (List.cons 27
+                  (List.cons 32 (List.cons 42 (List.cons 49 (List.cons 59 List.nil)))))))
+            x))));
+have x :=
+  have x :=
+    List.cons
+      (List.cons 5
+        (List.cons 16
+          (List.cons 21 (List.cons 34 (List.cons 39 (List.cons 50 (List.cons 55 List.nil)))))))
+      (List.cons
+        (List.cons 11
+          (List.cons 20
+            (List.cons 31 (List.cons 39 (List.cons 44 (List.cons 51 (List.cons 56 List.nil)))))))
+        (List.cons
+          (List.cons 13
+            (List.cons 19
+              (List.cons 30 (List.cons 38 (List.cons 43 (List.cons 53 (List.cons 56 List.nil)))))))
+          (List.cons
+            (List.cons 9
+              (List.cons 22
+                (List.cons 31
+                  (List.cons 38 (List.cons 47 (List.cons 48 (List.cons 57 List.nil)))))))
+            (List.cons
+              (List.cons 8
+                (List.cons 16
+                  (List.cons 24
+                    (List.cons 33 (List.cons 41 (List.cons 49 (List.cons 57 List.nil)))))))
+              (List.cons
+                (List.cons 15
+                  (List.cons 17
+                    (List.cons 30
+                      (List.cons 39 (List.cons 40 (List.cons 54 (List.cons 57 List.nil)))))))
+                x)))));
+  List.cons
+    (List.cons 6
+      (List.cons 17
+        (List.cons 23 (List.cons 35 (List.cons 37 (List.cons 50 (List.cons 52 List.nil)))))))
+    (List.cons
+      (List.cons 6
+        (List.cons 26
+          (List.cons 28 (List.cons 41 (List.cons 47 (List.cons 51 (List.cons 53 List.nil)))))))
+      (List.cons
+        (List.cons 7
+          (List.cons 19
+            (List.cons 20 (List.cons 34 (List.cons 37 (List.cons 49 (List.cons 54 List.nil)))))))
+        (List.cons
+          (List.cons 4
+            (List.cons 18
+              (List.cons 22 (List.cons 32 (List.cons 36 (List.cons 50 (List.cons 54 List.nil)))))))
+          (List.cons
+            (List.cons 7
+              (List.cons 27
+                (List.cons 28
+                  (List.cons 43 (List.cons 44 (List.cons 48 (List.cons 55 List.nil)))))))
+            x))));
+have x :=
+  List.cons
+    (List.cons 5
+      (List.cons 8
+        (List.cons 13 (List.cons 32 (List.cons 37 (List.cons 40 (List.cons 45 List.nil)))))))
+    (List.cons
+      (List.cons 7
+        (List.cons 9
+          (List.cons 14 (List.cons 35 (List.cons 36 (List.cons 42 (List.cons 45 List.nil)))))))
+      (List.cons
+        (List.cons 2
+          (List.cons 4
+            (List.cons 6 (List.cons 40 (List.cons 42 (List.cons 44 (List.cons 46 List.nil)))))))
+        (List.cons
+          (List.cons 3
+            (List.cons 12
+              (List.cons 15 (List.cons 32 (List.cons 35 (List.cons 44 (List.cons 47 List.nil)))))))
+          (List.cons
+            (List.cons 1
+              (List.cons 10
+                (List.cons 11
+                  (List.cons 36 (List.cons 37 (List.cons 46 (List.cons 47 List.nil)))))))
+            (List.cons
+              (List.cons 3
+                (List.cons 28
+                  (List.cons 31
+                    (List.cons 45 (List.cons 46 (List.cons 49 (List.cons 50 List.nil)))))))
+              x)))));
+List.cons
+  (List.cons 1
+    (List.cons 2
+      (List.cons 3 (List.cons 16 (List.cons 17 (List.cons 18 (List.cons 19 List.nil)))))))
+  (List.cons
+    (List.cons 6
+      (List.cons 11
+        (List.cons 13 (List.cons 16 (List.cons 22 (List.cons 27 (List.cons 29 List.nil)))))))
+    (List.cons
+      (List.cons 1
+        (List.cons 8
+          (List.cons 9 (List.cons 20 (List.cons 21 (List.cons 28 (List.cons 29 List.nil)))))))
+      (List.cons
+        (List.cons 4
+          (List.cons 10
+            (List.cons 14 (List.cons 16 (List.cons 20 (List.cons 26 (List.cons 30 List.nil)))))))
+        (List.cons
+          (List.cons 2
+            (List.cons 5
+              (List.cons 7 (List.cons 24 (List.cons 26 (List.cons 29 (List.cons 31 List.nil)))))))
+          x))))
+
+[FanoSections.Sections.ExampleData]
+def FanoSections.section6Db : List (List Nat) :=
+  have x :=
+  have x :=
+    have x :=
+      List.cons
+        (List.cons 7
+          (List.cons 27
+            (List.cons 28 (List.cons 34 (List.cons 37 (List.cons 57 (List.cons 62 List.nil)))))))
+        (List.cons
+          (List.cons 12
+            (List.cons 17
+              (List.cons 29 (List.cons 34 (List.cons 46 (List.cons 51 (List.cons 63 List.nil)))))))
+          (List.cons
+            (List.cons 9
+              (List.cons 23
+                (List.cons 30
+                  (List.cons 33 (List.cons 40 (List.cons 54 (List.cons 63 List.nil)))))))
+            (List.cons
+              (List.cons 5
+                (List.cons 16
+                  (List.cons 21
+                    (List.cons 42 (List.cons 47 (List.cons 58 (List.cons 63 List.nil)))))))
+              (List.cons
+                (List.cons 3
+                  (List.cons 24
+                    (List.cons 27
+                      (List.cons 36 (List.cons 39 (List.cons 60 (List.cons 63 List.nil)))))))
+                (List.cons
+                  (List.cons 1
+                    (List.cons 18
+                      (List.cons 19
+                        (List.cons 44 (List.cons 45 (List.cons 62 (List.cons 63 List.nil)))))))
+                  List.nil)))));
+    List.cons
+      (List.cons 5
+        (List.cons 26
+          (List.cons 31 (List.cons 34 (List.cons 39 (List.cons 56 (List.cons 61 List.nil)))))))
+      (List.cons
+        (List.cons 4
+          (List.cons 10
+            (List.cons 14 (List.cons 51 (List.cons 55 (List.cons 57 (List.cons 61 List.nil)))))))
+        (List.cons
+          (List.cons 6
+            (List.cons 11
+              (List.cons 13 (List.cons 48 (List.cons 54 (List.cons 59 (List.cons 61 List.nil)))))))
+          (List.cons
+            (List.cons 14
+              (List.cons 20
+                (List.cons 26
+                  (List.cons 36 (List.cons 42 (List.cons 48 (List.cons 62 List.nil)))))))
+            (List.cons
+              (List.cons 13
+                (List.cons 21
+                  (List.cons 24
+                    (List.cons 38 (List.cons 43 (List.cons 51 (List.cons 62 List.nil)))))))
+              (List.cons
+                (List.cons 6
+                  (List.cons 9
+                    (List.cons 15
+                      (List.cons 49 (List.cons 55 (List.cons 56 (List.cons 62 List.nil)))))))
+                x)))));
+  have x :=
+    List.cons
+      (List.cons 15
+        (List.cons 19
+          (List.cons 28 (List.cons 32 (List.cons 47 (List.cons 51 (List.cons 60 List.nil)))))))
+      (List.cons
+        (List.cons 11
+          (List.cons 20
+            (List.cons 31 (List.cons 35 (List.cons 40 (List.cons 55 (List.cons 60 List.nil)))))))
+        (List.cons
+          (List.cons 4
+            (List.cons 8
+              (List.cons 12 (List.cons 48 (List.cons 52 (List.cons 56 (List.cons 60 List.nil)))))))
+          (List.cons
+            (List.cons 7
+              (List.cons 16
+                (List.cons 23
+                  (List.cons 43 (List.cons 44 (List.cons 59 (List.cons 60 List.nil)))))))
+            (List.cons
+              (List.cons 15
+                (List.cons 22
+                  (List.cons 25
+                    (List.cons 36 (List.cons 43 (List.cons 50 (List.cons 61 List.nil)))))))
+              (List.cons
+                (List.cons 8
+                  (List.cons 20
+                    (List.cons 28
+                      (List.cons 33 (List.cons 41 (List.cons 53 (List.cons 61 List.nil)))))))
+                x)))));
+  List.cons
+    (List.cons 14
+      (List.cons 23
+        (List.cons 25 (List.cons 35 (List.cons 45 (List.cons 52 (List.cons 58 List.nil)))))))
+    (List.cons
+      (List.cons 3
+        (List.cons 17
+          (List.cons 18 (List.cons 40 (List.cons 43 (List.cons 57 (List.cons 58 List.nil)))))))
+      (List.cons
+        (List.cons 10
+          (List.cons 17
+            (List.cons 27 (List.cons 32 (List.cons 42 (List.cons 49 (List.cons 59 List.nil)))))))
+        (List.cons
+          (List.cons 12
+            (List.cons 22
+              (List.cons 26 (List.cons 33 (List.cons 45 (List.cons 55 (List.cons 59 List.nil)))))))
+          (List.cons
+            (List.cons 1
+              (List.cons 28
+                (List.cons 29
+                  (List.cons 38 (List.cons 39 (List.cons 58 (List.cons 59 List.nil)))))))
+            x))));
+have x :=
+  have x :=
+    List.cons
+      (List.cons 2
+        (List.cons 5
+          (List.cons 7 (List.cons 48 (List.cons 50 (List.cons 53 (List.cons 55 List.nil)))))))
+      (List.cons
+        (List.cons 10
+          (List.cons 20
+            (List.cons 30 (List.cons 38 (List.cons 44 (List.cons 50 (List.cons 56 List.nil)))))))
+        (List.cons
+          (List.cons 13
+            (List.cons 22
+              (List.cons 27 (List.cons 35 (List.cons 46 (List.cons 53 (List.cons 56 List.nil)))))))
+          (List.cons
+            (List.cons 9
+              (List.cons 22
+                (List.cons 31
+                  (List.cons 38 (List.cons 47 (List.cons 48 (List.cons 57 List.nil)))))))
+            (List.cons
+              (List.cons 8
+                (List.cons 21
+                  (List.cons 29
+                    (List.cons 36 (List.cons 44 (List.cons 49 (List.cons 57 List.nil)))))))
+              (List.cons
+                (List.cons 11
+                  (List.cons 19
+                    (List.cons 24
+                      (List.cons 34 (List.cons 41 (List.cons 49 (List.cons 58 List.nil)))))))
+                x)))));
+  List.cons
+    (List.cons 6
+      (List.cons 26
+        (List.cons 28 (List.cons 40 (List.cons 46 (List.cons 50 (List.cons 52 List.nil)))))))
+    (List.cons
+      (List.cons 1
+        (List.cons 30
+          (List.cons 31 (List.cons 42 (List.cons 43 (List.cons 52 (List.cons 53 List.nil)))))))
+      (List.cons
+        (List.cons 4
+          (List.cons 27
+            (List.cons 31 (List.cons 41 (List.cons 45 (List.cons 50 (List.cons 54 List.nil)))))))
+        (List.cons
+          (List.cons 2
+            (List.cons 17
+              (List.cons 19 (List.cons 37 (List.cons 39 (List.cons 52 (List.cons 54 List.nil)))))))
+          (List.cons
+            (List.cons 3
+              (List.cons 25
+                (List.cons 26
+                  (List.cons 44 (List.cons 47 (List.cons 53 (List.cons 54 List.nil)))))))
+            x))));
+have x :=
+  List.cons
+    (List.cons 2
+      (List.cons 4
+        (List.cons 6 (List.cons 32 (List.cons 34 (List.cons 36 (List.cons 38 List.nil)))))))
+    (List.cons
+      (List.cons 5
+        (List.cons 8
+          (List.cons 13 (List.cons 32 (List.cons 37 (List.cons 40 (List.cons 45 List.nil)))))))
+      (List.cons
+        (List.cons 7
+          (List.cons 9
+            (List.cons 14 (List.cons 32 (List.cons 39 (List.cons 41 (List.cons 46 List.nil)))))))
+        (List.cons
+          (List.cons 4
+            (List.cons 11
+              (List.cons 15 (List.cons 33 (List.cons 37 (List.cons 42 (List.cons 46 List.nil)))))))
+          (List.cons
+            (List.cons 6
+              (List.cons 10
+                (List.cons 12
+                  (List.cons 35 (List.cons 37 (List.cons 41 (List.cons 47 List.nil)))))))
+            (List.cons
+              (List.cons 2
+                (List.cons 16
+                  (List.cons 18
+                    (List.cons 33 (List.cons 35 (List.cons 49 (List.cons 51 List.nil)))))))
+              x)))));
+List.cons
+  (List.cons 1
+    (List.cons 2
+      (List.cons 3 (List.cons 20 (List.cons 21 (List.cons 22 (List.cons 23 List.nil)))))))
+  (List.cons
+    (List.cons 1
+      (List.cons 8
+        (List.cons 9 (List.cons 16 (List.cons 17 (List.cons 24 (List.cons 25 List.nil)))))))
+    (List.cons
+      (List.cons 5
+        (List.cons 10
+          (List.cons 15 (List.cons 18 (List.cons 23 (List.cons 24 (List.cons 29 List.nil)))))))
+      (List.cons
+        (List.cons 7
+          (List.cons 11
+            (List.cons 12 (List.cons 18 (List.cons 21 (List.cons 25 (List.cons 30 List.nil)))))))
+        (List.cons
+          (List.cons 3
+            (List.cons 13
+              (List.cons 14 (List.cons 16 (List.cons 19 (List.cons 29 (List.cons 30 List.nil)))))))
+          x))))
+
+[FanoSections.Foundations.Lists]
+def FanoSections.sumN : (Nat → Nat) → Nat → Nat :=
+  fun g x => Nat.brecOn x (FanoSections.sumN._f g)
+
+[FanoSections.Foundations.Lists]
+def FanoSections.sumN._f : (Nat → Nat) → (x : Nat) → Nat.below x → Nat :=
+  fun g x f =>
+  FanoSections.cnt.match_1 (fun x => Nat.below x → Nat) x (fun _ x => 0)
+    (fun n x => instHAdd.hAdd x.1 (g n)) f
+
+[FanoSections.Geometry.Vectors]
+def FanoSections.vx : Nat → Nat → Nat :=
+  fun a b => FanoSections.xr 7 a b
+
+[FanoSections.Geometry.Vectors]
+def FanoSections.xr : Nat → Nat → Nat → Nat :=
+  fun x x_1 x_2 => Nat.brecOn (motive := fun x => Nat → Nat → Nat) x FanoSections.xr._f x_1 x_2
+
+[FanoSections.Geometry.Vectors]
+def FanoSections.xr._f : (x : Nat) → Nat.below (motive := fun x => Nat → Nat → Nat) x → Nat → Nat → Nat :=
+  fun x f x_1 x_2 =>
+  FanoSections.xr.match_1 (fun x x_3 x_4 => Nat.below (motive := fun x => Nat → Nat → Nat) x → Nat)
+    x x_1 x_2 (fun x x_3 x_4 => 0)
+    (fun n a b x =>
+      instHAdd.hAdd (instHMod.hMod (instHAdd.hAdd (instHMod.hMod a 2) (instHMod.hMod b 2)) 2)
+        (instHMul.hMul 2 (x.1 (instHDiv.hDiv a 2) (instHDiv.hDiv b 2))))
+    f
+
+[FanoSections.Geometry.Vectors]
+def FanoSections.xr.match_1 : (motive : Nat → Nat → Nat → Sort u_1) →
+  (x x_1 x_2 : Nat) →
+    ((x x_3 : Nat) → motive 0 x x_3) → ((n a b : Nat) → motive n.succ a b) → motive x x_1 x_2 :=
+  fun motive x x_1 x_2 h_1 h_2 => Nat.casesOn x (h_1 x_1 x_2) fun n => h_2 n x_1 x_2
+
+== theorems 21 ==
+theorem FanoSections.example_sections : And (FanoSections.IsSection FanoSections.section6D)
+  (And (FanoSections.IsSection FanoSections.section5D)
+    (And (FanoSections.IsSection FanoSections.section4D)
+      (And (FanoSections.IsSection FanoSections.section6Db)
+        (And
+          (∀ (P : Nat),
+            Iff (FanoSections.IsFocus FanoSections.section6D P)
+              (Eq (FanoSections.inB P FanoSections.foci6D) Bool.true))
+          (And
+            (∀ (P : Nat),
+              Iff (FanoSections.IsFocus FanoSections.section5D P)
+                (Eq (FanoSections.inB P FanoSections.foci5D) Bool.true))
+            (And
+              (∀ (P : Nat),
+                Iff (FanoSections.IsFocus FanoSections.section4D P)
+                  (Eq (FanoSections.inB P FanoSections.foci4D) Bool.true))
+              (And
+                (∀ (P : Nat),
+                  Iff (FanoSections.IsFocus FanoSections.section6Db P)
+                    (Eq (FanoSections.inB P FanoSections.foci6Db) Bool.true))
+                (And (FanoSections.Dist FanoSections.foci6D)
+                  (And (Eq FanoSections.foci6D.length 11)
+                    (And (FanoSections.Dist FanoSections.foci5D)
+                      (And (Eq FanoSections.foci5D.length 15)
+                        (And (FanoSections.Dist FanoSections.foci4D)
+                          (And (Eq FanoSections.foci4D.length 15)
+                            (And (FanoSections.Dist FanoSections.foci6Db)
+                              (Eq FanoSections.foci6Db.length 11)))))))))))))))
+
+theorem FanoSections.example_betas : And
+  (∀ (f : Nat),
+    Iff (FanoSections.IsBeta FanoSections.section6D f)
+      (Eq (FanoSections.inB f FanoSections.betas6D) Bool.true))
+  (And
+    (∀ (f : Nat),
+      Iff (FanoSections.IsBeta FanoSections.section5D f)
+        (Eq (FanoSections.inB f FanoSections.betas5D) Bool.true))
+    (And
+      (∀ (f : Nat),
+        Iff (FanoSections.IsBeta FanoSections.section4D f)
+          (Eq (FanoSections.inB f FanoSections.betas4D) Bool.true))
+      (And
+        (∀ (f : Nat),
+          Iff (FanoSections.IsBeta FanoSections.section6Db f)
+            (Eq (FanoSections.inB f FanoSections.betas6Db) Bool.true))
+        (And (FanoSections.Dist FanoSections.betas6D)
+          (And (Eq FanoSections.betas6D.length 11)
+            (And (FanoSections.Dist FanoSections.betas5D)
+              (And (Eq FanoSections.betas5D.length 15)
+                (And (FanoSections.Dist FanoSections.betas4D)
+                  (And (Eq FanoSections.betas4D.length 15)
+                    (And (FanoSections.Dist FanoSections.betas6Db)
+                      (Eq FanoSections.betas6Db.length 11)))))))))))
+
+theorem FanoSections.example_annihilators : And (FanoSections.AnnList FanoSections.section6D (List.cons 0 List.nil))
+  (And (FanoSections.AnnList FanoSections.section5D (List.cons 0 (List.cons 32 List.nil)))
+    (And
+      (FanoSections.AnnList FanoSections.section4D
+        (List.cons 0 (List.cons 22 (List.cons 32 (List.cons 54 List.nil)))))
+      (And (FanoSections.AnnList FanoSections.section6Db (List.cons 0 List.nil))
+        (And (FanoSections.Spans FanoSections.section6D)
+          (And (FanoSections.Spans FanoSections.section6Db)
+            (And
+              (FanoSections.FormWit FanoSections.section6D
+                (List.cons 4
+                  (List.cons 8 (List.cons 1 (List.cons 2 (List.cons 0 (List.cons 0 List.nil))))))
+                (List.cons 0 (List.cons 16 (List.cons 32 (List.cons 48 List.nil)))))
+              (FanoSections.FormWit FanoSections.section6Db
+                (List.cons 4
+                  (List.cons 8 (List.cons 1 (List.cons 2 (List.cons 0 (List.cons 0 List.nil))))))
+                (List.cons 0 (List.cons 16 (List.cons 32 (List.cons 48 List.nil)))))))))))
+
+theorem FanoSections.section6D_weights : And
+  (Eq
+    (FanoSections.cnt (fun h => (h.beq 0).not.and ((FanoSections.fwt FanoSections.foci6D h).beq 2))
+      64)
+    4)
+  (And
+    (Eq
+      (FanoSections.cnt
+        (fun h => (h.beq 0).not.and ((FanoSections.fwt FanoSections.foci6D h).beq 4)) 64)
+      14)
+    (And
+      (Eq
+        (FanoSections.cnt
+          (fun h => (h.beq 0).not.and ((FanoSections.fwt FanoSections.foci6D h).beq 6)) 64)
+        36)
+      (Eq
+        (FanoSections.cnt
+          (fun h => (h.beq 0).not.and ((FanoSections.fwt FanoSections.foci6D h).beq 8)) 64)
+        9)))
+
+theorem FanoSections.section6Db_weights : And
+  (Eq
+    (FanoSections.cnt (fun h => (h.beq 0).not.and ((FanoSections.fwt FanoSections.foci6Db h).beq 2))
+      64)
+    4)
+  (And
+    (Eq
+      (FanoSections.cnt
+        (fun h => (h.beq 0).not.and ((FanoSections.fwt FanoSections.foci6Db h).beq 4)) 64)
+      14)
+    (And
+      (Eq
+        (FanoSections.cnt
+          (fun h => (h.beq 0).not.and ((FanoSections.fwt FanoSections.foci6Db h).beq 6)) 64)
+        36)
+      (Eq
+        (FanoSections.cnt
+          (fun h => (h.beq 0).not.and ((FanoSections.fwt FanoSections.foci6Db h).beq 8)) 64)
+        9)))
+
+theorem FanoSections.sec_len : ∀ {K : List (List Nat)}, FanoSections.IsSection K → Eq K.length 45
+
+theorem FanoSections.sec_ker5 : ∀ {K : List (List Nat)},
+  FanoSections.IsSection K →
+    ∀ {f : Nat},
+      instLENat.le 1 f → instLTNat.lt f 64 → Eq (FanoSections.cntL (FanoSections.inKerB f) K) 5
+
+theorem FanoSections.focal_iff : ∀ {K : List (List Nat)},
+  FanoSections.IsSection K →
+    ∀ {f P : Nat},
+      instLENat.le 1 f →
+        instLTNat.lt f 64 →
+          instLENat.le 1 P →
+            instLTNat.lt P 64 →
+              Iff
+                (∀ (B : List Nat),
+                  List.instMembership.mem K B →
+                    FanoSections.InKer f B → Eq (FanoSections.inB P B) Bool.true)
+                (∀ (B : List Nat),
+                  List.instMembership.mem K B →
+                    Eq (FanoSections.inB P B) Bool.true → FanoSections.InKer f B)
+
+theorem FanoSections.focal_cover : ∀ {K : List (List Nat)},
+  FanoSections.IsSection K →
+    ∀ {f P : Nat},
+      FanoSections.Focal K f P →
+        ∀ (y : Nat),
+          instLTNat.lt y 64 →
+            Ne y 0 →
+              Ne y P →
+                Eq (FanoSections.dt f y) 0 →
+                  Eq
+                    (FanoSections.cntL (fun B => (FanoSections.inB P B).and (FanoSections.inB y B))
+                      K)
+                    1
+
+theorem FanoSections.focal_unique_f : ∀ {K : List (List Nat)},
+  FanoSections.IsSection K →
+    ∀ {f g P : Nat}, FanoSections.Focal K f P → FanoSections.Focal K g P → Eq f g
+
+theorem FanoSections.focal_unique_P : ∀ {K : List (List Nat)},
+  FanoSections.IsSection K →
+    ∀ {f P Q : Nat}, FanoSections.Focal K f P → FanoSections.Focal K f Q → Eq P Q
+
+theorem FanoSections.secB_sound : ∀ {K : List (List Nat)}, Eq (FanoSections.secB K) Bool.true → FanoSections.IsSection K
+
+theorem FanoSections.focalB_iff : ∀ {K : List (List Nat)} {f P : Nat},
+  Iff (Eq (FanoSections.focalB K f P) Bool.true) (FanoSections.Focal K f P)
+
+theorem FanoSections.isFocusB_iff : ∀ {K : List (List Nat)},
+  FanoSections.IsSection K →
+    ∀ {P : Nat}, Iff (Eq (FanoSections.isFocusB K P) Bool.true) (FanoSections.IsFocus K P)
+
+theorem FanoSections.design_restriction_isSection : ∀ {D : List (List Nat)},
+  FanoSections.IsDesign D →
+    ∀ {h : Nat},
+      instLENat.le 1 h → instLTNat.lt h 128 → FanoSections.IsSection (FanoSections.restrict D h)
+
+theorem FanoSections.alpha_point_isFocus : ∀ {D : List (List Nat)},
+  FanoSections.IsDesign D →
+    ∀ {P h : Nat},
+      FanoSections.IsAlpha D P →
+        instLENat.le 1 h →
+          instLTNat.lt h 128 →
+            Eq (FanoSections.dt h P) 0 →
+              FanoSections.IsFocus (FanoSections.restrict D h) (FanoSections.Dh h P)
+
+theorem FanoSections.alphaB_iff : ∀ {D : List (List Nat)} {P : Nat},
+  Iff (Eq (FanoSections.alphaB D P) Bool.true) (FanoSections.IsAlpha D P)
+
+theorem FanoSections.beta5B_iff : ∀ {D : List (List Nat)} {x y : Nat},
+  Iff (Eq (FanoSections.beta5B D x y) Bool.true) (FanoSections.Beta5 D x y)
+
+theorem FanoSections.alpha_le_15_of_SB1_SB2 : FanoSections.SB1 →
+  FanoSections.SB2 →
+    ∀ {D : List (List Nat)},
+      FanoSections.IsDesign D →
+        ∀ {A : List Nat},
+          FanoSections.Dist A →
+            (∀ (P : Nat), Eq (FanoSections.inB P A) Bool.true → FanoSections.IsAlpha D P) →
+              instLENat.le A.length 15
+
+theorem FanoSections.nonalpha_ge_112_of_SB1_SB2 : FanoSections.SB1 →
+  FanoSections.SB2 →
+    ∀ {D : List (List Nat)},
+      FanoSections.IsDesign D →
+        instLENat.le 112
+          (FanoSections.cnt (fun P => (P.beq 0).not.and (FanoSections.alphaB D P).not) 128)
+
+theorem FanoSections.nonbeta_ge_2032_of_SB1 : FanoSections.SB1 →
+  ∀ {D : List (List Nat)},
+    FanoSections.IsDesign D →
+      And (Eq (FanoSections.DS FanoSections.canon) 2667)
+        (instLENat.le 2032
+          (FanoSections.DS fun x y => (FanoSections.canon x y).and (FanoSections.beta5B D x y).not))
+
+STATEMENTS definitions=108 def=108 inductive=0 theorems=21 modules=14 other=0
