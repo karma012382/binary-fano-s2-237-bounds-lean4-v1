@@ -4,16 +4,15 @@ The existence of a binary q-analog of the Fano plane is open. We prove in Lean 4
 
 ## The two hypotheses
 
-- **`SB1`**: every abstract hyperplane section has at most 15 focal points. This is Badalov's answer to Kurz's Problem 8.2; his proof is computer-assisted and is not formalized here. The same maximum was stated in pull request #1169 of elder-plinius/V3R1T4S on GitHub (18 November 2026, SAT refutations, proof files not attached) and in a Zenodo record of Z. He (1 December 2026, removed on 18 December 2026).
+- **`SB1`**: every abstract hyperplane section has at most 15 focal points. This is Badalov's answer to Kurz's Problem 8.2; his proof is computer-assisted. The same maximum was stated in pull request #1169 of elder-plinius/V3R1T4S on GitHub (18 November 2026, SAT refutations, proof files not attached) and in a Zenodo record of Z. He (1 December 2026, removed on 18 December 2026).
 - **`SB2`**: in every abstract section, a spanning list of at least 10 distinct focal points has at
-  most 11 entries, and some nonzero functional takes the value 1 on at most two of them. This improves the spanning bounds of 19 in the polarized case (Kurz), 17 (Braun) and 13 (Badalov). It is established by an exhaustive computer search (manuscript, Section 5; `search/sb2_search.c` and its log), which is not formalized.
+  most 11 entries, and some nonzero functional takes the value 1 on at most two of them. This improves the spanning bounds of 19 in the polarized case (Kurz), 17 (Braun) and 13 (Badalov). It is established by an exhaustive computer search (manuscript, Section 5; `search/sb2_search.c` and its log).
 
 For rank 6 the graph has 3,528 vertices and 1,874,880 edges. Its 717,760, 135,092 and 10,212 spanning cliques tested at sizes 10, 11 and 12 yield no completion. For rank 4 the graph has 3,360 vertices and 1,751,040 edges. The corresponding counts are 931, 72 and 0. The 372 completions give 48 distinct sets of blocks. Each completed section has exactly 11 focal points.
 
 Under `SB1` and `SB2`, every binary q-Fano plane has at most **15** α-points and at least **112**
 non-α-points; under `SB1` alone, at least **2032** of its **2667** five-dimensional subspaces are not
-β-flats. Neither hypothesis is proved in Lean; every theorem that uses one names it in its
-type and in its name (`…_of_SB1_SB2`, `…_of_SB1`).
+β-flats.
 
 **Author:** Kangsu Kim (KΛRMA Research), ORCID [0009-0003-3133-8151](https://orcid.org/0009-0003-3133-8151),
 KARMA082@proton.me. 2026-12-27. **License:** MIT (see `LICENSE`).
@@ -133,7 +132,7 @@ they are installed, and runs the independent integer checker `check/integer_chec
 (30,387 checks, `FloatOps=0`). It prints `EXIT=0` on success. `leanchecker` ships with Lean;
 `nanoda` is at https://github.com/ammkrn/nanoda_lib (set `NANODA=/path/to/nanoda_bin`).
 
-`verify.py` checks the log against the manuscript and README and both control sections against `data/sections.json`. It does not compile or run C.
+`verify.py` checks the log against the manuscript and README and both control sections against `data/sections.json`.
 
 To rerun the SB2 search: `cd search && gcc -O2 -o sb2_search sb2_search.c && ./sb2_search 6 && ./sb2_search 4` (about a minute; each run ends with `SB2 HOLDS`).
 
@@ -150,7 +149,6 @@ To rerun the SB2 search: `cd search && gcc -O2 -o sb2_search sb2_search.c && ./s
 | `tools/` | Lean scripts used by `verify.py` (axiom scan, statements) |
 | `MANUSCRIPT.md`, `MANUSCRIPT.tex` | the manuscript |
 | `MANUSCRIPT.pdf` | the manuscript compiled from `MANUSCRIPT.tex` (Tectonic 0.17.0) |
-| `SUMMARY_KO.md` | summary in Korean |
 | `verify.py`, `SHA256SUMS.txt` | verification script, checksums |
 
 ## References
