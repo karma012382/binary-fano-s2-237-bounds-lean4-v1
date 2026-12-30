@@ -1,10 +1,10 @@
 # At most fifteen α-points in a binary q-Fano plane: a Lean 4 reduction to two finite searches
 
-Kangsu Kim (KΛRMA Research) · ORCID 0009-0003-3133-8151 · KARMA082@proton.me · 2026-12-27
+Kangsu Kim (KΛRMA Research) · ORCID 0009-0003-3133-8151 · KARMA082@proton.me · Version 1.0.1 · 2026-12-30
 
 ## Abstract
 
-The existence of a binary q-analog of the Fano plane is open. We prove in Lean 4 (v4.37.1, without Mathlib and without axioms) that two statements about its hyperplane sections, SB1 and SB2, imply that such a plane has at most 15 α-points and at least 112 non-α-points; the published upper bounds are 42 (Kurz), 22 (Braun) and 21 (Badalov). SB1 is Badalov's theorem that a section has at most 15 focal points. SB2 says that a spanning set of at least 10 focal points has at most 11 elements and that some nonzero functional is 1 on at most two of them; we establish it by an exhaustive computer search, which is included in the package. Under SB1 alone at least 2032 of the 2667 five-subspaces are not β-flats. Without any hypothesis Lean proves parts of Kurz's Lemma 3.2, that four explicit sections have exactly 11, 15, 15 and 11 focal points, and that the blocks of a design inside a hyperplane form a section. The proofs of SB1 and SB2 are not formalized; every theorem that uses them names them.
+The existence of a binary q-analog of the Fano plane is open. We prove in Lean 4 (v4.37.1, without Mathlib and without axioms) that two statements about its hyperplane sections, SB1 and SB2, imply that such a plane has at most 15 α-points and at least 112 non-α-points; the published upper bounds are 42 (Kurz), 22 (Braun) and 21 (Badalov). SB1 is Badalov's theorem that a section has at most 15 focal points. SB2 says that a spanning set of at least 10 focal points has at most 11 elements and that some nonzero functional is 1 on at most two of them; we establish it by an exhaustive computer search, which is included in the package. Under SB1 alone at least 2032 of the 2667 five-subspaces are not β-flats. Without any hypothesis Lean proves parts of Kurz's Lemma 3.2, that four explicit sections have exactly 11, 15, 15 and 11 focal points, and that the blocks of a design inside a hyperplane form a section. In Lean, SB1 and SB2 enter as explicit hypotheses named by every theorem that uses them.
 
 ## 1. Introduction
 
@@ -20,7 +20,7 @@ non-α-points meet every hyperplane, and Kiermaier [Ki] for `q` prime or even th
 contains a non-α-point. For `q = 2` Kurz [Ku] proved that every hyperplane
 section has at least 41 points that are not focal points of β-flats, and hence that the plane has at most 42 α-points, and
 asked for the maximum number of β-flats (Problem 8.2). Braun [Br] proved at most 22 α-points, and
-Badalov [Ba] at most 21. Badalov [Ba] proved, with an exhaustive computer search, that an abstract section has at most 15 focal points; Kurz's Appendix B section attains 15. The same maximum was stated on 18 November 2026 in an open pull request to the GitHub repository elder-plinius/V3R1T4S [V3], with SAT refutations whose proof files are not attached, and on 1 December 2026 in a Zenodo record of Z. He [He]. That record was removed from Zenodo on 18 December 2026, so its proof could not be read. For the total number of these points, versions 1 to 3 of Kurz's survey arXiv:2112.11766 stated the range 19 to 44, and version 4 (21 December 2026) states 15 to 22.
+Badalov [Ba] at most 21. Badalov [Ba] proved, with an exhaustive computer search, that an abstract section has at most 15 focal points; Kurz's Appendix B section attains 15. The same maximum was stated on 18 November 2026 in an open pull request to the GitHub repository elder-plinius/V3R1T4S [V3], with SAT refutations whose proof files are not attached, and on 1 December 2026 in a Zenodo record of Z. He [He]. That record was removed on 18 December 2026. For the total number of these points, versions 1 to 3 of Kurz's survey arXiv:2112.11766 stated the range 19 to 44, and version 4 (21 December 2026) states 15 to 22.
 
 This work formalizes the objects and the steps from sections to designs, and proves the bound 15 for
 α-points under the bound 15 for sections and a sharper bound for spanning focal sets. The two
@@ -168,8 +168,7 @@ completed section has exactly 11 focal points with the weight distribution of `s
 On every prescribed list of 10 or 11 focal points some nonzero functional takes the value 1 at most
 twice. Hence `SB2` holds. As controls, the search recovers `section6D` and `section6Db` from their
 focal points, and it refutes the two stronger statements "at most 10 entries" and "a functional that
-is 1 on at most one entry". The two runs take about a minute on a desktop computer. The search is
-not formalized, and no theorem depends on it: `SB1` and `SB2` enter only as hypotheses.
+is 1 on at most one entry". The two runs take about a minute on a desktop computer.
 
 ## 6. Formal verification
 
@@ -184,14 +183,14 @@ hypotheses are definitions of type `Prop`, so they appear there with their full 
 axiom, a changed literal in the export and a planted error in each row of the integer checker) and
 checks that each one is rejected.
 
-## 7. Independent integer checks
+## 7. Integer checks
 
 `check/integer_check.py` uses Python integers only and shares no code with the Lean development. It
 compares `data/sections.json` with the lists in the Lean sources, checks the section axioms of the four
 examples, recomputes all focal points and β-flats from the 63 × 63 pairs `(f, P)`, the dimensions of the
 spans, the alternating form, its radical and the weight distributions, and the counts 2667, 635, 2032
 and the case analysis of Section 4.3 (30,387 checks, `BAD=0`).
-The search program of Section 5 is in `search/`; `verify.py` checks its file and the numbers of its log, and does not compile it.
+The search program of Section 5 is in `search/`; `verify.py` checks its file and the numbers of its log.
 
 ## 8. Related work
 
@@ -216,7 +215,7 @@ Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof se
 - [Br] M. Braun, At most twenty-two alpha-points in a binary q-Fano plane, arXiv:2612.20612 (2026).
 - [BrL] M. Braun, A Lean 4 check of the dense-section exclusion for binary q-Fano planes, Zenodo,
   doi:10.5281/zenodo.25150273 (2026).
-- [He] Z. He, The exact maximum of focal flats in binary hyperplane sections, Zenodo, doi:10.5281/zenodo.24700452 (2026); removed from Zenodo on 2026-12-18.
+- [He] Z. He, The exact maximum of focal flats in binary hyperplane sections, Zenodo, doi:10.5281/zenodo.24700452 (2026); removed on 2026-12-18.
 - [V3] calgulbenkian, binary-q-fano-plane-s2-2-3-7: p3 is not reachable as stated (the alpha'-point maximum is 15), pull request #1169 to elder-plinius/V3R1T4S, GitHub, 18 November 2026 (open).
 - [HS] O. Heden, P. A. Sissokho, On the existence of a (2,3)-spread in V(7,2), Ars Combin. 124 (2016)
   161–164.
