@@ -173,3 +173,7 @@ To rerun the SB2 search: `cd search && gcc -O2 -o sb2_search sb2_search.c && ./s
 - M. Braun, A Lean 4 check of the dense-section exclusion for binary q-Fano planes, Zenodo,
   doi:10.5281/zenodo.25150273 (2026).
 - TheorySwampland, binary-q-fano-plane--lean, GitHub, commit a5ea7ee (2026).
+
+## Contact
+
+If you build on these results, please cite this release and let us know: https://thebenchmarque.com/karma-research#krForm
